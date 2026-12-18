@@ -1,0 +1,76 @@
+---
+// Questions and answers, open on the page (no accordion): every answer is readable and crawlable.
+import type { Faq } from '../data/site';
+
+interface Props {
+  tag?: string;
+  title: string;
+  faqs: Faq[];
+  surface?: 'dark' | 'light';
+}
+const { tag = 'Answers', title, faqs, surface = 'light' } = Astro.props;
+---
+
+<section class="sec fq" data-surface={surface} id="questions">
+  <div class="wrap fq__in">
+    <header class="fq__head">
+      <p class="tag">{tag}</p>
+      <h2>{title}</h2>
+    </header>
+    <dl class="fq__list">
+      {
+        faqs.map((f) => (
+          <div class="fq__row" data-reveal>
+            <dt>{f.q}</dt>
+            <dd set:html={f.aHtml ?? f.a} />
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+<style>
+  .fq__in {
+    display: grid;
+    gap: 2.5rem;
+  }
+  .fq__head {
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+  }
+  .fq__list {
+    border-top: 1px solid var(--line-strong);
+  }
+  .fq__row {
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .fq dt {
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.5rem);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+  .fq dd {
+    margin-top: 0.6rem;
+    color: var(--muted);
+    max-width: 60ch;
+  }
+  .fq dd :global(a) {
+    color: var(--accent);
+    text-underline-offset: 0.2em;
+  }
+  @media (min-width: 64rem) {
+    .fq__in {
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: clamp(3rem, 6vw, 6rem);
+    }
+    .fq__head {
+      position: sticky;
+      top: calc(var(--head-h) + 2rem);
+    }
+  }
+</style>

@@ -1,0 +1,126 @@
+---
+import Base from '../layouts/Base.astro';
+import Actions from '../components/Actions.astro';
+import Arrow from '../components/Arrow.astro';
+import { services } from '../data/site';
+
+const title = 'Page not found | Hernandez Site Work';
+const description = 'This page is not here. Find house demolition, lot clearing, lot grading and concrete removal in Dallas, or request a free quote.';
+---
+
+<Base title={title} description={description} noindex>
+  <section class="nf" data-surface="dark">
+    <div class="wrap nf__in">
+      <p class="tag">Error 404 · Page not found</p>
+      <h1 class="nf__h">Nothing on this lot.</h1>
+      <p class="lede nf__lede">
+        The page you were looking for is not here. It may have moved, or the link may be wrong. Here is where to go next.
+      </p>
+      <Actions where="notfound" />
+    </div>
+    <div class="ground" aria-hidden="true"></div>
+    <div class="wrap nf__more">
+      <h2 class="nf__sub">Services</h2>
+      <ul class="nf__list" role="list">
+        {
+          services.map((s, i) => (
+            <li>
+              <a href={s.href}>
+                <span class="nf__n" aria-hidden="true">0{i + 1}</span>
+                <span class="nf__name">{s.name}</span>
+                <Arrow />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="nf__home"><a class="link" href="/">Back to the home page</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf__in {
+    padding-block: clamp(3.5rem, 2rem + 7vw, 8rem) clamp(3rem, 2rem + 4vw, 5rem);
+  }
+  .nf__h {
+    font-size: var(--t-mega);
+    line-height: 0.9;
+    letter-spacing: -0.035em;
+    margin-top: 1.1rem;
+    max-width: 10ch;
+  }
+  .nf__lede {
+    margin-block: 1.5rem 2rem;
+    max-width: 50ch;
+  }
+  .nf__more {
+    padding-block: clamp(2.5rem, 2rem + 3vw, 4.5rem) var(--sec);
+  }
+  .nf__sub {
+    font-family: var(--f-mono);
+    font-size: var(--t-xs);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+  .nf__list {
+    display: grid;
+    border-top: 1px solid var(--line-strong);
+  }
+  .nf__list a {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr auto;
+    gap: 1rem;
+    align-items: center;
+    min-height: 4rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    transition: padding 0.25s var(--ease), background-color 0.25s var(--ease);
+  }
+  .nf__n {
+    font-family: var(--f-mono);
+    font-size: var(--t-xs);
+    letter-spacing: 0.1em;
+    color: var(--accent);
+  }
+  .nf__name {
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(1.5rem, 1.2rem + 1.6vw, 2.25rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .nf__list :global(.arr) {
+    width: 1.15rem;
+    height: 1.15rem;
+    transition: transform 0.2s var(--ease);
+  }
+  @media (hover: hover) {
+    .nf__list a:hover {
+      padding-inline: 1rem;
+      background: var(--bg-2);
+    }
+    .nf__list a:hover :global(.arr) {
+      transform: translateX(4px);
+      color: var(--accent);
+    }
+  }
+  .nf__home {
+    margin-top: 2rem;
+  }
+  .nf__home .link {
+    display: inline-block;
+    padding-block: 0.6rem;
+  }
+  @media (min-width: 56rem) {
+    .nf__list {
+      grid-template-columns: 1fr 1fr;
+      column-gap: clamp(2rem, 5vw, 5rem);
+    }
+  }
+</style>

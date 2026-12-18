@@ -1,0 +1,272 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import Arrow from './Arrow.astro';
+import { nav, site, tel } from '../data/site';
+
+const here = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+---
+
+<header class="hd" data-surface="dark">
+  <div class="wrap hd__in">
+    <a class="hd__logo" href="/" aria-label={`${site.name}, home`}>
+      <Image src={logo} alt="" width={119} height={60} loading="eager" />
+    </a>
+
+    <nav class="hd__nav" aria-label="Main">
+      <ul role="list">
+        {
+          nav.map((n) => (
+            <li>
+              <a href={n.href} aria-current={here === n.href ? 'page' : undefined}>
+                {n.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="hd__act">
+      <a class="hd__tel" href={tel} data-cta="header_call">
+        <span class="sr-only">Call </span>{site.phoneDisplay}
+      </a>
+      <a class="btn btn--primary hd__quote" href="/free-quote" data-cta="header_quote">
+        Free Quote <Arrow />
+      </a>
+      <button class="hd__menu" type="button" aria-expanded="false" aria-controls="sheet">
+        <span class="hd__bars" aria-hidden="true"><i></i><i></i></span>
+        <span class="hd__menu-t">Menu</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="sheet" id="sheet" hidden>
+    <nav class="wrap sheet__in" aria-label="Menu">
+      <ul role="list" class="sheet__list">
+        {
+          nav.map((n, i) => (
+            <li>
+              <a href={n.href} aria-current={here === n.href ? 'page' : undefined}>
+                <span class="sheet__n">0{i + 1}</span>
+                {n.label}
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a href="/about" aria-current={here === '/about' ? 'page' : undefined}>
+            <span class="sheet__n">06</span>About
+          </a>
+        </li>
+      </ul>
+      <div class="sheet__foot">
+        <a class="btn btn--primary" href="/free-quote">Get a Free Quote <Arrow /></a>
+        <a class="btn" href={tel}>Call {site.phoneDisplay}</a>
+        <p class="tag tag--bare">{site.hours} · Se habla español</p>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.hd__menu');
+  const sheet = document.getElementById('sheet');
+  const label = btn?.querySelector('.hd__menu-t');
+  if (btn && sheet) {
+    const set = (open: boolean) => {
+      btn.setAttribute('aria-expanded', String(open));
+      sheet.hidden = !open;
+      document.documentElement.classList.toggle('menu-open', open);
+      if (label) label.textContent = open ? 'Close' : 'Menu';
+    };
+    btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') {
+        set(false);
+        btn.focus();
+      }
+    });
+    sheet.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('a')) set(false);
+    });
+    window.matchMedia('(min-width: 72rem)').addEventListener('change', (m) => m.matches && set(false));
+  }
+</script>
+
+<style>
+  .hd {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 1px solid var(--line);
+    background: color-mix(in srgb, var(--asphalt) 92%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  .hd__in {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    min-height: var(--head-h);
+  }
+  .hd__logo {
+    display: block;
+    flex: none;
+    margin-right: auto;
+    padding-block: 0.35rem;
+  }
+  .hd__logo img {
+    width: auto;
+    height: 3.1rem;
+  }
+  .hd__nav {
+    display: none;
+  }
+  .hd__nav ul {
+    display: flex;
+    gap: clamp(1rem, 2vw, 1.9rem);
+  }
+  .hd__nav a {
+    display: block;
+    padding: 0.5rem 0;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    white-space: nowrap;
+    text-decoration: none;
+    color: var(--muted);
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s var(--ease);
+  }
+  .hd__nav a:hover,
+  .hd__nav a[aria-current='page'] {
+    color: var(--fg);
+  }
+  .hd__nav a[aria-current='page'] {
+    border-bottom-color: var(--accent);
+  }
+  .hd__act {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .hd__tel {
+    display: none;
+    font-family: var(--f-mono);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    text-decoration: none;
+    padding: 0.75rem 0.25rem;
+  }
+  .hd__tel:hover {
+    color: var(--accent);
+  }
+  .hd__quote {
+    display: none;
+    min-height: 2.75rem;
+    padding-block: 0.55rem;
+    white-space: nowrap;
+  }
+  .hd__menu {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-height: 2.75rem;
+    padding: 0 0.9rem;
+    border: 1.5px solid var(--line-strong);
+    background: none;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    cursor: pointer;
+  }
+  .hd__bars {
+    display: grid;
+    gap: 5px;
+    width: 1.15rem;
+  }
+  .hd__bars i {
+    display: block;
+    height: 2px;
+    background: currentColor;
+    transition: transform 0.2s var(--ease);
+  }
+  .hd__menu[aria-expanded='true'] .hd__bars i:first-child {
+    transform: translateY(3.5px) rotate(45deg);
+  }
+  .hd__menu[aria-expanded='true'] .hd__bars i:last-child {
+    transform: translateY(-3.5px) rotate(-45deg);
+  }
+
+  .sheet {
+    position: absolute;
+    inset: 100% 0 auto 0;
+    height: calc(100dvh - var(--head-h));
+    overflow-y: auto;
+    background: var(--asphalt);
+    border-top: 1px solid var(--line);
+  }
+  .sheet__in {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    min-height: 100%;
+    padding-block: 1.5rem calc(6rem + env(safe-area-inset-bottom));
+  }
+  .sheet__list a {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(1.75rem, 1.2rem + 3vw, 2.5rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+  .sheet__list a[aria-current='page'] {
+    color: var(--accent);
+  }
+  .sheet__n {
+    font-family: var(--f-mono);
+    font-size: var(--t-xs);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+  .sheet__foot {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: auto;
+  }
+  :global(html.menu-open) {
+    overflow: hidden;
+  }
+
+  @media (min-width: 40rem) {
+    .hd__tel {
+      display: block;
+    }
+  }
+  @media (min-width: 48rem) {
+    .hd__quote {
+      display: inline-flex;
+    }
+  }
+  @media (min-width: 72rem) {
+    .hd__nav {
+      display: block;
+      margin-right: auto;
+    }
+    .hd__logo {
+      margin-right: clamp(1rem, 3vw, 3rem);
+    }
+    .hd__menu,
+    .sheet {
+      display: none;
+    }
+  }
+</style>

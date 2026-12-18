@@ -1,0 +1,300 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import CtaBand from '../components/CtaBand.astro';
+import FaqList from '../components/FaqList.astro';
+import JobPhoto from '../components/JobPhoto.astro';
+import PageHero from '../components/PageHero.astro';
+import { crumbNode, faqNode } from '../data/schema';
+import { type Faq } from '../data/site';
+
+import graded from '../assets/photos/graded-lot.jpg';
+
+const title = 'Dallas Demolition Permit Checklist (2026) | Hernandez Site Work';
+const description =
+  'What the City of Dallas asks for before a house demolition: hold harmless agreement, asbestos survey, utility disconnects, solid waste hauler, tree survey and more. Plain-English checklist.';
+
+const path = '/dallas-demolition-permit-guide';
+const crumbs = [{ name: 'Permit guide', href: path }];
+const origin = Astro.site!.origin;
+
+const toc = [
+  { id: 'quick-answer', label: 'Quick answer' },
+  { id: 'documents', label: 'Documents' },
+  { id: 'asbestos-survey', label: 'Asbestos survey' },
+  { id: 'owners-authorization', label: 'Owner’s authorization' },
+  { id: 'other-requirements', label: 'Other requirements' },
+  { id: 'after-demolition', label: 'After demolition' },
+  { id: 'source', label: 'Source' },
+];
+
+const faqs: Faq[] = [
+  {
+    q: 'Who applies for a Dallas demolition permit?',
+    a: 'The property owner, or someone the owner authorizes in writing. The city’s form includes an owner’s authorization that is signed in front of a notary.',
+  },
+  {
+    q: 'Is insurance required to demolish a house in Dallas?',
+    a: 'The city’s checklist says insurance coverage is not required for the demolition of one- or two-family dwellings. Other structures need a certificate of insurance listing the City of Dallas as certificate holder.',
+  },
+  {
+    q: 'Do I need an asbestos survey to tear down a house in Dallas?',
+    a: 'The city’s checklist asks you to confirm a survey was done under the Texas Asbestos Health Protection Rules and the federal NESHAP rules. Those rules carry an exemption: the state’s own decision tree says that for a single-family home, or an apartment or condominium of four or fewer units, with no other buildings on the same site also being demolished or renovated, TAHPR and NESHAP do not apply. If other structures on the site are coming down too, a survey is required. Confirm your case with the city before you apply.',
+  },
+  {
+    q: 'What has to happen after the house comes down?',
+    a: 'The city asks for the site to be left blade clean, with areas disturbed by the demolition filled, leveled, compacted and smoothed. That step can be skipped if a building permit for new construction starts within 60 days.',
+  },
+  {
+    q: 'Does Hernandez Site Work pull the permit?',
+    a: 'Usually the property owner or builder pulls it. We handle the demolition, haul-off, slab removal and light grade. If you have questions about the paperwork, call and we’ll talk through it.',
+  },
+];
+
+const graph = [crumbNode(origin, crumbs), faqNode(origin, path, faqs)];
+---
+
+<Base title={title} description={description} graph={graph}>
+  <PageHero tag="Guide" title="Dallas Demolition Permit Checklist" crumbs={crumbs} actions={false}>
+    <p>
+      Before a house can come down in Dallas, the city asks for a short list of documents and steps. Here is what the City of Dallas demolition permit checklist (form 26-001, dated February 3, 2026) asks for, in plain English.
+    </p>
+  </PageHero>
+
+  <section class="sec" data-surface="light">
+    <div class="wrap">
+      <p class="checked">
+        <strong>Last checked December 12, 2026.</strong> Requirements can change, so confirm with the City of Dallas Planning &amp; Development Department at (214) 948-4480 before you apply.
+      </p>
+
+      <div class="read">
+        <div class="answer read__answer" id="quick-answer">
+          <h2 class="tag">Quick answer</h2>
+          <p>
+            For a house, the City of Dallas checklist asks for: a completed demolition information sheet, a signed hold harmless agreement, proof of a contract with a solid waste collection franchise, an asbestos survey, confirmation that utilities will be disconnected, and the method of demolition. Insurance coverage is not required for demolishing a one- or two-family dwelling.
+          </p>
+        </div>
+
+        <aside class="read__side">
+          <nav class="toc" aria-labelledby="toc-h">
+            <h2 class="tag" id="toc-h">On this page</h2>
+            <ol role="list">
+              {toc.map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}
+            </ol>
+          </nav>
+          <div class="qbox">
+            <h2>Planning a demo?</h2>
+            <p>Send the address and we’ll quote the demolition, haul-off and slab removal.</p>
+            <a class="btn btn--primary" href="/free-quote?service=house-demolition" data-cta="guide_side_quote">Get a Free Quote <Arrow /></a>
+          </div>
+        </aside>
+
+        <article class="prose read__body">
+          <h2 id="documents">Documents the city asks for</h2>
+          <ul>
+            <li><strong>Additional Information Sheet for Demolition Permit</strong>, the last page of the checklist. It covers the project address, the owner’s authorization, the demolition contractor, the demolition plan and route, and the disposal site.</li>
+            <li><strong>Demolition Indemnification “Hold Harmless” Agreement</strong>, signed by the permit applicant.</li>
+            <li><strong>Proof of contract</strong> with a solid waste collection franchise.</li>
+            <li><strong>Certificate of insurance</strong> listing the City of Dallas as certificate holder. The checklist notes this is not required for one- or two-family dwellings.</li>
+            <li><strong>Asbestos survey</strong> done under the Texas Asbestos Health Protection Rules and the federal NESHAP rules.</li>
+            <li><strong>Utility disconnects:</strong> confirmation that all utility companies have been or will be told to disconnect service before demolition starts.</li>
+            <li><strong>Method of demolition.</strong></li>
+          </ul>
+
+          <h2 id="asbestos-survey">Does a single-family teardown need an asbestos survey?</h2>
+          <p>
+            This is the item builders ask about most, and the answer is not the one the checklist implies. The city asks you to confirm a survey was done under the Texas Asbestos Health Protection Rules (TAHPR) and the federal NESHAP rules. Both of those rules carry an exemption for homes.
+          </p>
+          <p>
+            The Texas Department of State Health Services publishes a decision tree for demolition. Its first question is whether the structure is a single-family dwelling, or an apartment or condominium of four or fewer units. If it is, the next question is whether any other homes, commercial buildings or public buildings on the same site are also being demolished or renovated. If the answer is no, the decision tree says TAHPR and NESHAP are not applicable. It notes that OSHA worker protection rules may still apply.
+          </p>
+          <p>
+            If other buildings on the same site are coming down, the answer flips. Those projects need a survey. For a public building it has to be done under TAHPR by an asbestos inspector holding a DSHS license; otherwise it follows NESHAP, where the inspector must have completed an EPA or state approved asbestos inspector course. If the survey finds regulated asbestos containing material over the NESHAP thresholds, which are 160 square feet, 260 linear feet or 35 cubic feet, a notification goes to DSHS at least 10 working days before the work starts.
+          </p>
+          <p>
+            So a single house on its own lot and a block of structures on one site are two different jobs on paper. If you are a developer clearing a site with more than one building on it, budget time for the survey and the notification window. Either way, the city can still ask for the certification on its form, so confirm your specific case with the city and with a consultant who holds a state license. This is a summary of a public flowchart, not legal advice.
+          </p>
+
+          <h2 id="owners-authorization">Owner’s authorization</h2>
+          <p>
+            The form includes an owner’s authorization that lets someone apply on the owner’s behalf. It is signed in front of a notary. In it, the owner also agrees to give the city a tree survey before demolition and confirms the property was treated for rodents and insects 30 days before demolition.
+          </p>
+
+          <h2 id="other-requirements">Other requirements on the checklist</h2>
+          <ul>
+            <li>Construction site management signs and site erosion control.</li>
+            <li>A tree survey showing any protected trees within 50 feet of the demolition or related work.</li>
+            <li>A barricade permit may be needed if the work is within 10 feet of a public right-of-way. The city lists (214) 670-6904 for details.</li>
+            <li>Any special conditions set by the city’s Demolition Review Committee.</li>
+            <li>The demolition permit doesn’t cover other work that needs its own permit, such as barricades, welding or open-flame cutting, pedestrian protection, or hauling debris over city right-of-way.</li>
+            <li>Extra review if the structure is a City of Dallas landmark or category structure. Rebuilding in a flood plain needs approval from Public Works first.</li>
+          </ul>
+
+          <h2 id="after-demolition">After the house comes down</h2>
+          <p>
+            The city asks for the site to be left blade clean, with areas disturbed by the demolition filled, leveled, compacted and smoothed. That step isn’t required if a building permit for new construction is issued to start within 60 days of the demolition being finished.
+          </p>
+          <p>
+            Every house demolition we do includes hauling off the debris, removing the slab or pier-and-beam foundation, and a light grade with the existing dirt. Ready to build? We also do <a href="/lot-grading-dallas">full lot grading and house pads</a>. Wondering what a teardown on your lot will run? See <a href="/house-demolition-cost-dallas">what changes the cost</a>.
+          </p>
+          <div class="read__photo">
+            <JobPhoto
+              src={graded}
+              alt="A cleared residential lot graded smooth after the house was removed"
+              caption="Lot graded after demolition"
+              note="Our own job"
+              ratio="16 / 10"
+              sizes="(min-width: 64rem) 40rem, 100vw"
+              focus="50% 75%"
+            />
+          </div>
+
+          <h2 id="source">Source</h2>
+          <ul>
+            <li>City of Dallas Planning &amp; Development Department, <cite>Demolition Permit Application Checklist and Required Documents</cite> (26-001, 2/3/2026).</li>
+            <li>Texas Department of State Health Services, <cite>Asbestos Survey and Notification Requirements for Demolition of Buildings: Decision Tree Flowchart</cite> (publication E18-14061).</li>
+          </ul>
+          <p class="muted">
+            Both documents were read directly and last checked December 12, 2026. This page is a summary to help you prepare, not legal advice.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="rule" data-surface="light"><div class="wrap"><div class="ground" aria-hidden="true"></div></div></div>
+
+  <FaqList title="Permit questions" faqs={faqs} />
+  <CtaBand title="Permit lined up? Book the demo." service="house-demolition">
+    Send the address and get a free quote. Most houses come down in about a day.
+  </CtaBand>
+</Base>
+
+<style>
+  .checked {
+    max-width: 68ch;
+    margin-bottom: clamp(1.75rem, 1.2rem + 2vw, 3rem);
+    padding-left: 1rem;
+    border-left: 3px solid var(--accent);
+    font-size: var(--t-sm);
+    color: var(--muted);
+  }
+  .checked strong {
+    color: var(--fg);
+    font-weight: 700;
+  }
+
+  /* Reading layout: one column on phones, article plus a sticky side column on wide screens. */
+  .read {
+    display: grid;
+    gap: clamp(2rem, 1.4rem + 2vw, 3rem);
+  }
+  .read > * {
+    min-width: 0;
+  }
+  .read__answer {
+    order: 1;
+    max-width: 46rem;
+  }
+  .read__answer p {
+    font-size: var(--t-lg);
+    line-height: 1.5;
+  }
+  .read__side {
+    display: contents;
+  }
+  .toc {
+    order: 2;
+  }
+  .read__body {
+    order: 3;
+  }
+  .qbox {
+    order: 4;
+  }
+  .read__body :global(h2),
+  .read__answer {
+    scroll-margin-top: calc(var(--head-h) + 1.5rem);
+  }
+  .read__body :global(cite) {
+    font-style: italic;
+  }
+  .read__photo {
+    margin-top: 2.25rem;
+    padding: 0 7px 0 7px;
+  }
+
+  .toc {
+    padding-top: 1rem;
+    border-top: 1px solid var(--line-strong);
+  }
+  .toc ol {
+    margin-top: 0.6rem;
+    counter-reset: toc;
+  }
+  .toc li {
+    counter-increment: toc;
+    border-bottom: 1px solid var(--line);
+  }
+  .toc a {
+    display: flex;
+    gap: 0.9rem;
+    align-items: baseline;
+    min-height: 2.75rem;
+    padding: 0.7rem 0;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .toc a::before {
+    content: counter(toc, decimal-leading-zero);
+    font-family: var(--f-mono);
+    font-size: var(--t-xs);
+    letter-spacing: 0.08em;
+    color: var(--accent);
+  }
+  .toc a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .qbox {
+    display: grid;
+    gap: 0.9rem;
+    justify-items: start;
+    padding: clamp(1.1rem, 0.8rem + 1.4vw, 1.5rem);
+    border: 1.5px solid var(--fg);
+    background: var(--bg-2);
+  }
+  .qbox h2 {
+    font-size: var(--t-h3);
+    line-height: 1.05;
+  }
+  .qbox p {
+    color: var(--muted);
+  }
+
+  .rule {
+    background: var(--bg);
+  }
+
+  @media (min-width: 64rem) {
+    .read {
+      grid-template-columns: minmax(0, 1fr) 19rem;
+      column-gap: clamp(3rem, 6vw, 6rem);
+      align-items: start;
+    }
+    .read__answer,
+    .read__body {
+      grid-column: 1;
+    }
+    .read__side {
+      display: grid;
+      gap: 2rem;
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      position: sticky;
+      top: calc(var(--head-h) + 2rem);
+    }
+  }
+</style>

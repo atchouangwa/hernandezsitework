@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Arrow from '../components/Arrow.astro';
+import { site, sms, tel } from '../data/site';
+
+const title = 'Request sent | Hernandez Site Work';
+const description = 'Your quote request was sent to Hernandez Site Work.';
+const crumbs = [{ name: 'Request sent', href: '/thank-you' }];
+---
+
+<Base title={title} description={description} noindex>
+  <PageHero tag="Quote request" title="Your request was sent." crumbs={crumbs} actions={false}>
+    <p>Thank you. We have your details.</p>
+  </PageHero>
+
+  <section class="sec--tight" data-surface="light">
+    <div class="wrap ty">
+      <div>
+        <h2 class="ty__h">What happens next</h2>
+        <p class="ty__next">The owner will reply with a free quote, based on your actual job.</p>
+      </div>
+
+      <div class="ty__talk">
+        <h2 class="ty__h">Prefer to talk?</h2>
+        <p class="muted">
+          You can also call or text. <span lang="es">Se habla español.</span>
+        </p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href={tel} data-cta="thanks_call">Call {site.phoneDisplay}</a>
+          <a class="btn" href={sms} data-cta="thanks_text">Text photos <Arrow /></a>
+        </div>
+        <p class="ty__hours">{site.hours}</p>
+        <p><a class="link ty__home" href="/">Back to the home page</a></p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .ty {
+    display: grid;
+    gap: clamp(3rem, 2rem + 4vw, 5rem);
+  }
+  .ty__h {
+    font-size: var(--t-h3);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    margin-bottom: 1.5rem;
+  }
+  .ty__next {
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line-strong);
+    font-size: var(--t-lg);
+    font-weight: 600;
+    max-width: 34ch;
+  }
+  .ty__talk .btn-row {
+    margin-block: 1.5rem 1rem;
+  }
+  .ty__hours {
+    font-family: var(--f-mono);
+    font-size: var(--t-xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .ty__home {
+    display: inline-block;
+    margin-top: 1.25rem;
+    padding-block: 0.6rem;
+  }
+  @media (min-width: 64rem) {
+    .ty {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+  }
+</style>

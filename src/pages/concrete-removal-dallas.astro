@@ -1,0 +1,217 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import CtaBand from '../components/CtaBand.astro';
+import FaqList from '../components/FaqList.astro';
+import PageHero from '../components/PageHero.astro';
+import { crumbNode, faqNode, serviceNode } from '../data/schema';
+import { site, sms, tel, type Faq } from '../data/site';
+
+import slab from '../assets/photos/broken-slab-pile.jpg';
+
+const path = '/concrete-removal-dallas';
+const title = 'Concrete Removal in Dallas, TX | Hernandez Site Work';
+const description = `Concrete removal in Dallas. Concrete broken up and removed, priced by size and thickness. Free quotes: ${site.phoneDisplay}.`;
+const crumbs = [{ name: 'Concrete Removal', href: path }];
+const origin = Astro.site!.origin;
+
+const affects = ['How much concrete there is (square footage)', 'How thick it is', 'Access to the area'];
+
+const bigger = [
+  {
+    href: '/house-demolition-dallas',
+    name: 'House demolition',
+    why: 'Tearing down a house? Slab and foundation removal is included in every house demolition.',
+  },
+  { href: '/lot-grading-dallas', name: 'Lot grading', why: 'Need the area leveled after?' },
+];
+
+const faqs: Faq[] = [
+  {
+    q: 'How much does concrete removal cost?',
+    a: 'It depends on how big and how thick the concrete is. Send the size and the address and we’ll give you a free quote.',
+  },
+  {
+    q: 'Do you remove slabs during a house demolition?',
+    a: 'Yes. Slab or pier-and-beam foundation removal is part of every house demolition.',
+  },
+  {
+    q: 'Do you work outside Dallas?',
+    a: 'Yes. We’re based in Dallas and take jobs across the Dallas–Fort Worth area.',
+  },
+];
+
+const graph = [
+  crumbNode(origin, crumbs),
+  serviceNode(origin, path, 'Concrete Removal', description),
+  faqNode(origin, path, faqs),
+];
+---
+
+<Base title={title} description={description} graph={graph}>
+  <PageHero
+    tag="Dallas concrete removal"
+    title="Concrete Removal in Dallas"
+    crumbs={crumbs}
+    photo={slab}
+    photoAlt="Broken slabs of concrete piled beside a yellow excavator on a house lot"
+    photoCaption="Slab broken out"
+    service="concrete-removal"
+  >
+    We break up and remove concrete in Dallas. Price depends on how big and how thick it is, so <a href="/free-quote?service=concrete-removal">send the size and the address</a> for a free quote.
+  </PageHero>
+
+  <!-- What affects the quote -->
+  <section class="sec" data-surface="light" id="quote">
+    <div class="wrap split">
+      <header class="split__head">
+        <p class="tag">Pricing</p>
+        <h2>What affects the quote</h2>
+        <p class="muted">
+          Rough measurements and a photo are enough to start. Add them to your <a class="link" href="/free-quote?service=concrete-removal">quote request</a> or <a class="link" href={sms}>text them to {site.phoneDisplay}</a>.
+        </p>
+      </header>
+      <ol class="rl" role="list">
+        {
+          affects.map((a, i) => (
+            <li data-reveal style={`--d:${i * 0.05}s`}>
+              <span class="rl__n" aria-hidden="true">0{i + 1}</span>
+              <span>{a}</span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Part of a bigger job? -->
+  <section class="sec sec--tight" data-surface="dark" id="bigger">
+    <div class="wrap split">
+      <header class="split__head">
+        <p class="tag">Related work</p>
+        <h2 class="bigger__title">Part of a bigger job?</h2>
+      </header>
+      <ul class="nx" role="list">
+        {
+          bigger.map((b) => (
+            <li>
+              <a class="nx__row" href={b.href}>
+                <span class="nx__name">{b.name}</span>
+                <span class="nx__why">{b.why}</span>
+                <span class="nx__go" aria-hidden="true"><Arrow /></span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <FaqList title="Concrete Removal questions" faqs={faqs} />
+  <CtaBand title="Get a free concrete removal quote" service="concrete-removal" />
+</Base>
+
+<style>
+  /* ---------- split: heading left, content right (same columns as the questions block) ---------- */
+  .split {
+    display: grid;
+    gap: 2.5rem;
+  }
+  .split__head {
+    display: grid;
+    gap: 1.1rem;
+    align-content: start;
+  }
+  .split__head .muted {
+    max-width: 46ch;
+  }
+  .bigger__title {
+    font-size: clamp(1.875rem, 1.4rem + 2.2vw, 3rem);
+  }
+  @media (min-width: 64rem) {
+    .split {
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: clamp(3rem, 6vw, 6rem);
+    }
+  }
+
+  /* ---------- ruled list ---------- */
+  .rl {
+    border-top: 1px solid var(--line-strong);
+  }
+  .rl li {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    gap: 1rem;
+    align-items: baseline;
+    padding: 1.15rem 0;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-size: clamp(1.25rem, 1.1rem + 0.9vw, 1.75rem);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+  .rl__n {
+    font-family: var(--f-mono);
+    font-size: var(--t-xs);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+  }
+
+  /* ---------- link rows ---------- */
+  .nx {
+    border-top: 1px solid var(--line-strong);
+  }
+  .nx__row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      'name go'
+      'why go';
+    gap: 0.35rem 1rem;
+    align-items: center;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    transition: padding 0.25s var(--ease), background-color 0.25s var(--ease);
+  }
+  .nx__name {
+    grid-area: name;
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+    line-height: 1;
+    letter-spacing: -0.025em;
+  }
+  .nx__why {
+    grid-area: why;
+    color: var(--muted);
+    max-width: 48ch;
+  }
+  .nx__go {
+    grid-area: go;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1.5px solid var(--line-strong);
+    transition: background-color 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease);
+  }
+  .nx__go :global(.arr) {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+  @media (hover: hover) {
+    .nx__row:hover {
+      padding-left: 1rem;
+      background: var(--bg-2);
+    }
+    .nx__row:hover .nx__go {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-fg);
+    }
+  }
+</style>

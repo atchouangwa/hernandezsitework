@@ -1,0 +1,185 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import CtaBand from '../components/CtaBand.astro';
+import FaqList from '../components/FaqList.astro';
+import JobPhoto from '../components/JobPhoto.astro';
+import PageHero from '../components/PageHero.astro';
+import { crumbNode, faqNode, serviceNode } from '../data/schema';
+import { site, sms, tel, type Faq } from '../data/site';
+
+import graded from '../assets/photos/graded-lot.jpg';
+
+const path = '/lot-clearing-dallas';
+const title = 'Lot Clearing in Dallas, TX | Hernandez Site Work';
+const description = `Lot and land clearing in Dallas for new construction. Lots cleared so you can build. Free quotes: ${site.phoneDisplay}.`;
+const crumbs = [{ name: 'Lot Clearing', href: path }];
+const origin = Astro.site!.origin;
+
+const paired = [
+  { href: '/house-demolition-dallas', name: 'House demolition', why: 'when there’s an old house on the lot' },
+  { href: '/lot-grading-dallas', name: 'Lot grading', why: 'once the lot is cleared' },
+  { href: '/concrete-removal-dallas', name: 'Concrete removal', why: 'for old driveways and slabs' },
+];
+
+const faqs: Faq[] = [
+  {
+    q: 'How much does lot clearing cost?',
+    a: 'It depends on the size of the lot and what’s on it. Send the address and we’ll give you a free quote.',
+  },
+  {
+    q: 'Can you clear a lot and grade it?',
+    a: 'Yes. We do both. See lot grading.',
+    aHtml: 'Yes. We do both. See <a href="/lot-grading-dallas">lot grading</a>.',
+  },
+  {
+    q: 'Do you work outside Dallas?',
+    a: 'Yes. We’re based in Dallas and take jobs across the Dallas–Fort Worth area.',
+  },
+];
+
+const graph = [
+  crumbNode(origin, crumbs),
+  serviceNode(origin, path, 'Lot Clearing', description),
+  faqNode(origin, path, faqs),
+];
+---
+
+<Base title={title} description={description} graph={graph}>
+  <PageHero tag="Dallas lot and land clearing" title="Lot Clearing in Dallas" crumbs={crumbs} service="lot-clearing">
+    We clear residential lots and land in Dallas for builders and developers getting ready to build. Call <a href={tel}>{site.phoneDisplay}</a> or <a href="/free-quote?service=lot-clearing">send the address</a> for a free quote.
+  </PageHero>
+
+  <!-- One section: how the quote works, and what it is often paired with -->
+  <section class="sec" data-surface="light" id="clearing">
+    <div class="wrap split">
+      <div class="split__head">
+        <p class="tag">How it works</p>
+        <h2>Clearing for new construction</h2>
+        <p class="lede">
+          Tell us what’s on the lot and what you’re building. We’ll look at the job and give you a free quote based on what actually needs to come out.
+        </p>
+        <p class="muted">
+          Send photos with your <a class="link" href="/free-quote?service=lot-clearing">quote request</a> or <a class="link" href={sms}>text them to {site.phoneDisplay}</a>.
+        </p>
+      </div>
+      <div>
+        <h2 class="pair__title">Often paired with</h2>
+        <ul class="nx" role="list">
+          {
+            paired.map((p) => (
+              <li>
+                <a class="nx__row" href={p.href}>
+                  <span class="nx__name">{p.name}</span>
+                  <span class="nx__why">{p.why}</span>
+                  <span class="nx__go" aria-hidden="true"><Arrow /></span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="pair__photo">
+          <JobPhoto
+            src={graded}
+            alt="A residential lot graded smooth after the house was removed"
+            caption="Lot graded after demolition"
+            note="Our own job"
+            ratio="16 / 9"
+            sizes="(min-width: 64rem) 45vw, 100vw"
+            focus="50% 75%"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <FaqList title="Lot Clearing questions" faqs={faqs} surface="dark" />
+  <CtaBand title="Get a free lot clearing quote" service="lot-clearing" />
+</Base>
+
+<style>
+  /* ---------- split: heading left, content right (same columns as the questions block) ---------- */
+  .split {
+    display: grid;
+    gap: 3rem;
+  }
+  .split__head {
+    display: grid;
+    gap: 1.1rem;
+    align-content: start;
+  }
+  .split__head .muted {
+    max-width: 46ch;
+  }
+  @media (min-width: 64rem) {
+    .split {
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: clamp(3rem, 6vw, 6rem);
+    }
+  }
+
+  .pair__title {
+    font-size: var(--t-h3);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    margin-bottom: 1.25rem;
+  }
+  .pair__photo {
+    margin-top: 2.5rem;
+    padding: 0 0.5rem 0 0.5rem;
+  }
+
+  /* ---------- link rows ---------- */
+  .nx {
+    border-top: 1px solid var(--line-strong);
+  }
+  .nx__row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      'name go'
+      'why go';
+    gap: 0.35rem 1rem;
+    align-items: center;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    transition: padding 0.25s var(--ease), background-color 0.25s var(--ease);
+  }
+  .nx__name {
+    grid-area: name;
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+    line-height: 1;
+    letter-spacing: -0.025em;
+  }
+  .nx__why {
+    grid-area: why;
+    color: var(--muted);
+  }
+  .nx__go {
+    grid-area: go;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1.5px solid var(--line-strong);
+    transition: background-color 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease);
+  }
+  .nx__go :global(.arr) {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+  @media (hover: hover) {
+    .nx__row:hover {
+      padding-left: 1rem;
+      background: var(--bg-2);
+    }
+    .nx__row:hover .nx__go {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-fg);
+    }
+  }
+</style>

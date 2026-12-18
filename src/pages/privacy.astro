@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { crumbNode } from '../data/schema';
+import { mailto, site, tel } from '../data/site';
+
+const title = 'Privacy | Hernandez Site Work';
+const description = 'How Hernandez Site Work uses the information you send through this website.';
+
+const origin = Astro.site!.origin;
+const crumbs = [{ name: 'Privacy', href: '/privacy' }];
+---
+
+<Base title={title} description={description} graph={[crumbNode(origin, crumbs)]}>
+  <PageHero tag="Your information" title="Privacy" crumbs={crumbs} actions={false} />
+
+  <section class="sec--tight" data-surface="light">
+    <div class="wrap">
+      <div class="prose">
+        <p>
+          When you send a quote request, we get the details you enter: name, phone, email, company, job address and notes. We use them only to reply to your request and quote your job. We don’t sell or share them for marketing.
+        </p>
+        <p>
+          The quote form is delivered by Web3Forms, which emails your request to us. This site may use privacy-friendly analytics that count page visits without cookies.
+        </p>
+        <p>
+          To have your information deleted, email <a href={mailto}>{site.email}</a> or call <a href={tel}>{site.phoneDisplay}</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>

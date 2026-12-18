@@ -1,0 +1,95 @@
+---
+// A short muted clip from the client's own jobs. Loads only when near the screen
+// (Base.astro handles that) and always has a pause button.
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  file: string;
+  poster: ImageMetadata;
+  label: string;
+  caption: string;
+  ratio?: string;
+}
+const { file, poster, label, caption, ratio = '9 / 16' } = Astro.props;
+const p = await getImage({ src: poster, width: 540, format: 'webp' });
+---
+
+<figure class="jv">
+  <div class="plat jv__frame" style={`aspect-ratio:${ratio}`}>
+    <video
+      data-src={`/video/${file}`}
+      data-autoplay
+      poster={p.src}
+      muted
+      loop
+      playsinline
+      preload="none"
+      aria-label={`Video: ${label}`}></video>
+    <button class="jv__btn" type="button" aria-pressed="false">
+      <span class="sr-only">Pause video: {label}</span>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path class="pa" d="M6 4h3v12H6zM11 4h3v12h-3z"></path><path class="pl" d="M6 4l10 6-10 6z"></path></svg>
+    </button>
+  </div>
+  <figcaption class="cap"><span>{caption}</span><span>Clip</span></figcaption>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.jv').forEach((fig) => {
+    const v = fig.querySelector('video');
+    const b = fig.querySelector<HTMLButtonElement>('.jv__btn');
+    if (!v || !b) return;
+    const sr = b.querySelector('.sr-only')!;
+    const name = sr.textContent!.replace(/^Pause video: /, '');
+    const sync = () => {
+      const paused = v.paused;
+      b.setAttribute('aria-pressed', String(paused));
+      sr.textContent = `${paused ? 'Play' : 'Pause'} video: ${name}`;
+    };
+    b.addEventListener('click', () => {
+      if (v.paused) {
+        if (!v.src) v.src = v.dataset.src!;
+        v.dataset.autoplay = '';
+        v.play().catch(() => {});
+      } else {
+        v.pause();
+        delete v.dataset.autoplay; // stay paused when scrolled back into view
+      }
+    });
+    v.addEventListener('play', sync);
+    v.addEventListener('pause', sync);
+    sync();
+  });
+</script>
+
+<style>
+  .jv__frame {
+    background: var(--bg-2);
+  }
+  .jv__btn {
+    position: absolute;
+    z-index: 3;
+    right: 0.6rem;
+    bottom: 0.6rem;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0;
+    background: rgba(11, 12, 14, 0.78);
+    color: #fff;
+    cursor: pointer;
+  }
+  .jv__btn svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    fill: currentColor;
+  }
+  .jv__btn .pl,
+  .jv__btn[aria-pressed='true'] .pa {
+    display: none;
+  }
+  .jv__btn[aria-pressed='true'] .pl {
+    display: block;
+  }
+</style>

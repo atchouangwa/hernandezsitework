@@ -1,0 +1,123 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import { mailto, services, site, sms, tel } from '../data/site';
+---
+
+<footer class="ft" data-surface="dark">
+  <div class="ground" aria-hidden="true"></div>
+  <div class="wrap ft__in">
+    <div class="ft__brand">
+      <Image src={logo} alt={site.name} width={190} height={96} loading="lazy" />
+      <p>Based in Dallas, serving the {site.area} area.</p>
+      <p>{site.hours}.</p>
+      <p lang="es">Se habla español.</p>
+    </div>
+
+    <nav aria-label="Services">
+      <h2 class="tag">Services</h2>
+      <ul role="list">
+        {services.map((s) => <li><a href={s.href}>{s.name}</a></li>)}
+        <li class="muted">Pool removal and other site work: <a href="/free-quote?service=other">ask for a quote</a></li>
+      </ul>
+    </nav>
+
+    <nav aria-label="Contact">
+      <h2 class="tag">Contact</h2>
+      <ul role="list">
+        <li><a href={tel} data-cta="footer_call">Call {site.phoneDisplay}</a></li>
+        <li><a href={sms} data-cta="footer_text">Text {site.phoneDisplay}</a></li>
+        <li><a href={mailto} data-cta="footer_email">{site.email}</a></li>
+        <li><a href={site.instagram} rel="noopener">Instagram {site.instagramHandle}</a></li>
+        <li><a href="/free-quote">Free quote form</a></li>
+      </ul>
+    </nav>
+
+    <nav aria-label="More">
+      <h2 class="tag">More</h2>
+      <ul role="list">
+        <li><a href="/about">About</a></li>
+        <li><a href="/for-builders">For builders</a></li>
+        <li><a href="/house-demolition-cost-dallas">What changes demolition cost</a></li>
+        <li><a href="/dallas-demolition-permit-guide">Dallas demolition permit checklist</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap ft__base">
+    <p>© {new Date().getFullYear()} {site.name}. Dallas, Texas.</p>
+    <a href="/privacy">Privacy</a>
+  </div>
+</footer>
+
+<style>
+  .ft__in {
+    display: grid;
+    gap: 2.5rem;
+    padding-block: clamp(3rem, 2rem + 4vw, 5rem);
+  }
+  .ft__brand img {
+    width: 11.5rem;
+    height: auto;
+    margin-bottom: 1.25rem;
+  }
+  .ft__brand p {
+    color: var(--muted);
+    font-size: var(--t-sm);
+    line-height: 1.7;
+  }
+  .ft h2 {
+    font-family: var(--f-mono);
+    font-size: var(--t-xs);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    line-height: 1.6;
+    margin-bottom: 0.9rem;
+  }
+  .ft li {
+    font-size: 0.9375rem;
+  }
+  .ft li a {
+    display: inline-block;
+    padding: 0.42rem 0;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .ft li.muted {
+    padding: 0.42rem 0;
+    font-size: var(--t-sm);
+  }
+  .ft li.muted a {
+    padding: 0;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .ft a:hover {
+    color: var(--accent);
+  }
+  .ft__base {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1.25rem;
+    border-top: 1px solid var(--line);
+    font-family: var(--f-mono);
+    font-size: var(--t-xs);
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+  .ft__base a {
+    padding: 0.5rem 0;
+    margin: -0.5rem 0;
+  }
+  @media (min-width: 40rem) {
+    .ft__in {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (min-width: 64rem) {
+    .ft__in {
+      grid-template-columns: 1.3fr 1fr 1fr 1fr;
+      gap: 3rem;
+    }
+  }
+</style>

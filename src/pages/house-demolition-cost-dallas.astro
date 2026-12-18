@@ -1,0 +1,261 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import CtaBand from '../components/CtaBand.astro';
+import FaqList from '../components/FaqList.astro';
+import PageHero from '../components/PageHero.astro';
+import { crumbNode, faqNode } from '../data/schema';
+import { type Faq } from '../data/site';
+
+const title = 'What Changes the Cost of a House Demolition in Dallas | Hernandez Site Work';
+const description =
+  'The things that actually move a Dallas teardown quote up or down: house size, foundation type, lot access, what else is on the lot, debris volume and haul distance. Written by the owner who does the work.';
+
+const path = '/house-demolition-cost-dallas';
+const crumbs = [
+  { name: 'House Demolition', href: '/house-demolition-dallas' },
+  { name: 'What changes the cost', href: path },
+];
+const origin = Astro.site!.origin;
+
+const toc = [
+  { id: 'size-and-materials', label: 'Size and materials' },
+  { id: 'foundation', label: 'Foundation' },
+  { id: 'lot-access', label: 'Lot access' },
+  { id: 'on-the-lot', label: 'What else is on the lot' },
+  { id: 'debris-and-haul', label: 'Debris and haul distance' },
+  { id: 'paperwork', label: 'Paperwork' },
+  { id: 'what-you-get', label: 'What you get' },
+  { id: 'get-a-number', label: 'Get a number' },
+];
+
+const faqs: Faq[] = [
+  {
+    q: 'Why do you not publish a price for house demolition?',
+    a: 'Because two houses on the same street can quote differently. Square footage, the foundation under it, how close the neighbors are, what else is sitting on the lot and how far the debris has to travel all move the number. A published price would be wrong for most lots. Send the address and you get a real number for that lot.',
+  },
+  {
+    q: 'What is included in a house demolition quote?',
+    a: 'Taking the house down, hauling the debris off, removing the slab or pier-and-beam foundation, and a light grade with the existing dirt. Full lot grading and a house pad are a separate job.',
+  },
+  {
+    q: 'What makes a teardown more expensive than it looks?',
+    a: 'Usually access. A lot on a tight street, with an alley approach, overhead lines or a neighbor close on both sides takes longer and needs more care than an open lot. The second one is volume you cannot see from the curb: a thick driveway, a patio slab, outbuildings or a pool all add loads to haul.',
+  },
+  {
+    q: 'Do I pay the permit and disposal fees?',
+    a: 'The permit is normally pulled by the owner or the builder, so those city fees are yours. Dallas also asks the applicant to show a contract with a solid waste collection franchise. Our quote covers the work we do and the haul-off.',
+  },
+  {
+    q: 'How long does a house demolition take?',
+    a: 'Most houses come down in about a day. Two or three at the most, depending on size and what else is on the lot.',
+  },
+];
+
+const graph = [crumbNode(origin, crumbs), faqNode(origin, path, faqs)];
+---
+
+<Base title={title} description={description} graph={graph}>
+  <PageHero tag="Guide" title="What changes the cost of a house demolition in Dallas" crumbs={crumbs} actions={false}>
+    <p>
+      We quote every lot on its own, because two houses the same size can come in differently. Here is what actually moves the number, so you can read a quote and know what you are looking at.
+    </p>
+  </PageHero>
+
+  <section class="sec" data-surface="light">
+    <div class="wrap">
+      <div class="read">
+        <aside class="read__side">
+          <nav class="toc" aria-labelledby="toc-h">
+            <h2 class="tag" id="toc-h">On this page</h2>
+            <ol role="list">
+              {toc.map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}
+            </ol>
+          </nav>
+          <div class="qbox">
+            <h2>Want the number for your lot?</h2>
+            <p>Send the address and a photo or two. <span lang="es">Se habla español.</span></p>
+            <a class="btn btn--primary" href="/free-quote?service=house-demolition" data-cta="guide_side_quote">Get a Free Quote <Arrow /></a>
+          </div>
+        </aside>
+
+        <article class="prose read__body">
+          <h2 id="size-and-materials">Size and what the house is made of</h2>
+          <p>
+            Square footage is the starting point, but it is not the whole story. A single story ranch and a two story house of the same footprint are different jobs, and brick, stone and tile all mean more weight to load and haul than frame and siding. More weight is more loads.
+          </p>
+
+          <h2 id="foundation">The foundation under it</h2>
+          <p>
+            A slab and a pier-and-beam house come apart differently. Slab is broken up and loaded out. Pier-and-beam leaves a crawl space, piers and beams to pull. Either way the foundation comes out and the lot gets a light grade with the existing dirt. If you want the slab left in place, say so up front, because that changes the work and the price.
+          </p>
+
+          <h2 id="lot-access">How we get to the lot</h2>
+          <p>
+            This is the one that surprises people. An open corner lot is quick. A narrow infill lot with a neighbor close on both sides, an alley approach, a tight street for the trucks or lines overhead takes longer and takes more care. Nothing about the house changed, but the day did.
+          </p>
+
+          <h2 id="on-the-lot">What else is sitting on the lot</h2>
+          <p>
+            A teardown quote covers the house. Everything else on the lot is volume you can see from the curb if you look for it, and each piece adds loads:
+          </p>
+          <ul>
+            <li>Driveways, walks and patio slabs. Thickness matters as much as area. See <a href="/concrete-removal-dallas">concrete removal</a>.</li>
+            <li>Detached garages, sheds and other outbuildings.</li>
+            <li>Fencing, retaining walls and old footings.</li>
+            <li>Trees and brush. That is <a href="/lot-clearing-dallas">lot clearing</a>, and Dallas asks for a tree survey of protected trees within 50 feet of the work.</li>
+            <li>A pool. Pool removal is its own scope, so ask for it as a separate line.</li>
+          </ul>
+
+          <h2 id="debris-and-haul">Debris volume and how far it goes</h2>
+          <p>
+            Demolition cost is mostly loads moved. The number of loads comes from the size and materials above, and the cost per load comes from how far the disposal site is from your lot. Two identical houses in different parts of the metroplex can land differently for that reason alone. Our quote includes hauling the debris off, so this is already inside the number you get.
+          </p>
+
+          <h2 id="paperwork">Paperwork that can add time or cost</h2>
+          <p>
+            The permit is normally the owner’s or the builder’s, and the city fees go with it. Two items on the city’s list are worth knowing about before they surprise your schedule:
+          </p>
+          <ul>
+            <li>Dallas asks the applicant to show a contract with a solid waste collection franchise, and to confirm the utilities have been told to disconnect before the work starts.</li>
+            <li>An asbestos survey is not required by state and federal rule for a standalone single-family home, but it is required when other structures on the same site are coming down too. If that is your site, it adds a survey and a notification window. The detail and the sources are in our <a href="/dallas-demolition-permit-guide">Dallas demolition permit checklist</a>.</li>
+          </ul>
+
+          <h2 id="what-you-get">What you get at the end</h2>
+          <p>
+            Every house demolition we do includes the haul-off, the foundation out, and a light grade with the existing dirt. If the lot needs to be built on next, <a href="/lot-grading-dallas">full lot grading and a house pad</a> is the follow-on job, and builders usually book it separately once they have a build date.
+          </p>
+
+          <h2 id="get-a-number">How to get a real number</h2>
+          <p>
+            Send the address. From the address and a couple of photos we can see the size, the approach and most of what is on the lot, and you get a quote for that lot. Call or text works the same as the form.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="pull" data-surface="dark">
+    <div class="ground" aria-hidden="true"></div>
+    <div class="wrap pull__in">
+      <p class="tag">The short version</p>
+      <p class="pull__line">Most of a demolition quote is loads moved.</p>
+    </div>
+  </section>
+
+  <FaqList title="Quote questions" faqs={faqs} />
+  <CtaBand title="Send the address, get a real number." service="house-demolition">
+    Most houses come down in about a day, with the debris hauled off and the slab out.
+  </CtaBand>
+</Base>
+
+<style>
+  /* Reading layout: one column on phones, article plus a sticky side column on wide screens. */
+  .read {
+    display: grid;
+    gap: clamp(2rem, 1.4rem + 2vw, 3rem);
+  }
+  .read > * {
+    min-width: 0;
+  }
+  .read__side {
+    display: contents;
+  }
+  .toc {
+    order: 1;
+  }
+  .read__body {
+    order: 2;
+  }
+  .qbox {
+    order: 3;
+  }
+  .read__body :global(h2) {
+    scroll-margin-top: calc(var(--head-h) + 1.5rem);
+  }
+
+  .toc {
+    padding-top: 1rem;
+    border-top: 1px solid var(--line-strong);
+  }
+  .toc ol {
+    margin-top: 0.6rem;
+    counter-reset: toc;
+  }
+  .toc li {
+    counter-increment: toc;
+    border-bottom: 1px solid var(--line);
+  }
+  .toc a {
+    display: flex;
+    gap: 0.9rem;
+    align-items: baseline;
+    min-height: 2.75rem;
+    padding: 0.7rem 0;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .toc a::before {
+    content: counter(toc, decimal-leading-zero);
+    font-family: var(--f-mono);
+    font-size: var(--t-xs);
+    letter-spacing: 0.08em;
+    color: var(--accent);
+  }
+  .toc a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .qbox {
+    display: grid;
+    gap: 0.9rem;
+    justify-items: start;
+    padding: clamp(1.1rem, 0.8rem + 1.4vw, 1.5rem);
+    border: 1.5px solid var(--fg);
+    background: var(--bg-2);
+  }
+  .qbox h2 {
+    font-size: var(--t-h3);
+    line-height: 1.05;
+  }
+  .qbox p {
+    color: var(--muted);
+  }
+
+  /* The pull line, set as large as the page allows. */
+  .pull__in {
+    padding-block: clamp(3.5rem, 2.4rem + 5vw, 7rem);
+  }
+  .pull__line {
+    margin-top: 1.25rem;
+    max-width: 16ch;
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: var(--t-h1);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  @media (min-width: 64rem) {
+    .read {
+      grid-template-columns: minmax(0, 1fr) 19rem;
+      column-gap: clamp(3rem, 6vw, 6rem);
+      align-items: start;
+    }
+    .read__body {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .read__side {
+      display: grid;
+      gap: 2rem;
+      grid-column: 2;
+      grid-row: 1;
+      position: sticky;
+      top: calc(var(--head-h) + 2rem);
+    }
+  }
+</style>

@@ -1,0 +1,215 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import FaqList from '../components/FaqList.astro';
+import JobVideo from '../components/JobVideo.astro';
+import PageHero from '../components/PageHero.astro';
+import { crumbNode, faqNode, serviceNode } from '../data/schema';
+import { site, tel, type Faq } from '../data/site';
+
+import graded from '../assets/photos/graded-lot.jpg';
+import pGraded from '../assets/posters/graded-lot-pan.webp';
+
+const path = '/lot-grading-dallas';
+const title = 'Lot Grading in Dallas, TX | Hernandez Site Work';
+const description = `Lot grading and house pads in Dallas for builders and homeowners. Get the lot ready for the next phase of your build. Free quotes: ${site.phoneDisplay}.`;
+const crumbs = [{ name: 'Lot Grading', href: path }];
+const origin = Astro.site!.origin;
+
+const affects = ['Lot size', 'How much the ground needs to move', 'Access to the lot', 'What has to happen next on your build'];
+
+const faqs: Faq[] = [
+  {
+    q: 'Do you build house pads?',
+    a: 'Yes. We do full lot grading and house pads.',
+  },
+  {
+    q: 'How much does lot grading cost?',
+    a: 'It depends on the lot. Send the address and we’ll give you a free quote.',
+  },
+  {
+    q: 'Can you grade right after a demolition?',
+    a: 'Yes. Every demolition ends with a light grade using the existing dirt. Full lot grading and the house pad can follow whenever you’re ready. See house demolition.',
+    aHtml:
+      'Yes. Every demolition ends with a light grade using the existing dirt. Full lot grading and the house pad can follow whenever you’re ready. See <a href="/house-demolition-dallas">house demolition</a>.',
+  },
+  {
+    q: 'Do you work outside Dallas?',
+    a: 'Yes. We’re based in Dallas and take jobs across the Dallas–Fort Worth area.',
+  },
+];
+
+const graph = [
+  crumbNode(origin, crumbs),
+  serviceNode(origin, path, 'Lot Grading', description),
+  faqNode(origin, path, faqs),
+];
+---
+
+<Base title={title} description={description} graph={graph}>
+  <PageHero
+    tag="Dallas lot grading"
+    title="Lot Grading in Dallas"
+    crumbs={crumbs}
+    photo={graded}
+    photoAlt="A residential lot graded smooth after the house was removed"
+    photoCaption="Lot graded after demolition"
+    photoFocus="50% 70%"
+    service="lot-grading"
+  >
+    We grade house lots and build house pads in Dallas so the ground is ready for the next step of your build. Call <a href={tel}>{site.phoneDisplay}</a> or <a href="/free-quote?service=lot-grading">send the address</a> for a free quote.
+  </PageHero>
+
+  <!-- Two kinds of grading job, side by side -->
+  <section class="sec" data-surface="light" id="grading">
+    <div class="wrap two">
+      <article class="two__part" data-reveal>
+        <p class="two__n" aria-hidden="true">01</p>
+        <h2>Grading after demolition</h2>
+        <p>
+          Every <a class="link" href="/house-demolition-dallas">house demolition</a> we do ends with a light grade using the existing dirt. When you’re ready for full lot grading and the house pad, call us back and we’ll grade it.
+        </p>
+        <p class="muted">
+          Need grading on its own? <a class="link" href="/free-quote?service=lot-grading">Send the address</a> and what the next phase is, and we’ll quote it.
+        </p>
+      </article>
+      <article class="two__part" data-reveal style="--d:.08s">
+        <p class="two__n" aria-hidden="true">02</p>
+        <h2>Full lot grading and house pads</h2>
+        <p>
+          We grade the full lot and build the house pad so your next crew can start. If the lot still has trees or brush on it, that is <a class="link" href="/lot-clearing-dallas">lot clearing</a> first.
+        </p>
+        <p class="muted">
+          Tell us what you’re building and we’ll quote it. Builders can see <a class="link" href="/for-builders">how we work with builders</a>.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- What affects the quote, next to a clip of a graded lot -->
+  <section class="sec" data-surface="dark" id="quote">
+    <div class="wrap split">
+      <div>
+        <header class="split__head">
+          <p class="tag">Pricing</p>
+          <h2>What affects the quote</h2>
+        </header>
+        <ol class="rl" role="list">
+          {
+            affects.map((a, i) => (
+              <li data-reveal style={`--d:${i * 0.05}s`}>
+                <span class="rl__n" aria-hidden="true">0{i + 1}</span>
+                <span>{a}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+      <div class="split__clip">
+        <JobVideo
+          file="graded-lot-pan.mp4"
+          poster={pGraded}
+          label="walking across a graded lot after demolition"
+          caption="The lot after grading"
+        />
+      </div>
+    </div>
+  </section>
+
+  <FaqList title="Lot Grading questions" faqs={faqs} />
+  <CtaBand title="Get a free grading quote" service="lot-grading" />
+</Base>
+
+<style>
+  /* ---------- two parts ---------- */
+  .two {
+    display: grid;
+    gap: 0;
+  }
+  .two__part {
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+    padding: 2rem 0 2.25rem;
+    border-top: 1px solid var(--line-strong);
+  }
+  .two__part h2 {
+    font-size: clamp(1.875rem, 1.4rem + 2.2vw, 3rem);
+    max-width: 14ch;
+  }
+  .two__part p {
+    max-width: 52ch;
+  }
+  .two__n {
+    font-family: var(--f-mono);
+    font-size: var(--t-xs);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+  }
+  @media (min-width: 56rem) {
+    .two {
+      grid-template-columns: 1fr 1fr;
+    }
+    .two__part {
+      padding: 2rem clamp(1.5rem, 4vw, 4rem) 0 0;
+    }
+    .two__part + .two__part {
+      padding-left: clamp(1.5rem, 4vw, 4rem);
+      padding-right: 0;
+      border-left: 1px solid var(--line);
+    }
+  }
+
+  /* ---------- split ---------- */
+  .split {
+    display: grid;
+    gap: 3rem;
+  }
+  .split__head {
+    display: grid;
+    gap: 1.1rem;
+    margin-bottom: clamp(1.75rem, 1.2rem + 2vw, 3rem);
+  }
+  .split__clip {
+    max-width: 15rem;
+    padding-left: 0.5rem;
+  }
+  @media (min-width: 56rem) {
+    .split {
+      grid-template-columns: 1.4fr 0.6fr;
+      gap: clamp(3rem, 8vw, 8rem);
+      align-items: center;
+    }
+    .split__clip {
+      max-width: 17rem;
+      justify-self: end;
+      width: 100%;
+    }
+  }
+
+  /* ---------- ruled list ---------- */
+  .rl {
+    border-top: 1px solid var(--line-strong);
+  }
+  .rl li {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    gap: 1rem;
+    align-items: baseline;
+    padding: 1.15rem 0;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-size: clamp(1.25rem, 1.1rem + 0.9vw, 1.75rem);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+  .rl__n {
+    font-family: var(--f-mono);
+    font-size: var(--t-xs);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+  }
+</style>

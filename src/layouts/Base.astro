@@ -1,0 +1,155 @@
+---
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import PhoneBar from '../components/PhoneBar.astro';
+import { site } from '../data/site';
+import { baseGraph } from '../data/schema';
+import ogSource from '../assets/photos/brick-house-teardown.jpg';
+import displayFont from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
+import bodyFont from '@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Extra JSON-LD nodes for this page (Service, FAQPage, BreadcrumbList, Article). */
+  graph?: Record<string, unknown>[];
+  noindex?: boolean;
+  /** Page type for the WebPage node. */
+  pageType?: string;
+}
+const { title, description, graph = [], noindex = false, pageType = 'WebPage' } = Astro.props;
+
+const origin = Astro.site!.origin;
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+const canonical = origin + (path === '/' ? '/' : path);
+
+const og = await getImage({ src: ogSource, width: 1200, height: 630, format: 'jpg', fit: 'cover' });
+const ogUrl = origin + og.src;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    ...baseGraph(origin, ogUrl),
+    {
+      '@type': pageType,
+      '@id': `${canonical}#webpage`,
+      url: canonical,
+      name: title,
+      description,
+      inLanguage: 'en-US',
+      isPartOf: { '@id': `${origin}/#website` },
+      about: { '@id': `${origin}/#business` },
+    },
+    ...graph,
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="theme-color" content="#0b0c0e" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" as="font" type="font/woff2" href={displayFont} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={bodyFont} crossorigin />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A house being torn down by Hernandez Site Work in the Dallas area" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <PhoneBar />
+
+    <script>
+      // Reveal on scroll. Content is visible without this script.
+      const items = document.querySelectorAll<HTMLElement>('[data-reveal]');
+      if ('IntersectionObserver' in window && items.length) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (e.isIntersecting) {
+                e.target.classList.add('in');
+                io.unobserve(e.target);
+              }
+            }
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+        );
+        items.forEach((el) => io.observe(el));
+      } else {
+        items.forEach((el) => el.classList.add('in'));
+      }
+
+      // Lazy job videos: load when near the screen, play only while visible.
+      const vids = document.querySelectorAll<HTMLVideoElement>('video[data-src]');
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if ('IntersectionObserver' in window) {
+        const vo = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              const v = e.target as HTMLVideoElement;
+              if (e.isIntersecting) {
+                if (!v.src) v.src = v.dataset.src!;
+                if (!calm && v.dataset.autoplay !== undefined) v.play().catch(() => {});
+              } else if (!v.paused) {
+                v.pause();
+              }
+            }
+          },
+          { rootMargin: '200px 0px', threshold: 0.2 },
+        );
+        vids.forEach((v) => vo.observe(v));
+      }
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  .skip {
+    position: absolute;
+    left: 0.75rem;
+    top: -4rem;
+    z-index: 100;
+    padding: 0.75rem 1rem;
+    background: var(--blue);
+    color: #06101c;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .skip:focus {
+    top: 0.75rem;
+  }
+  main:focus {
+    outline: none;
+  }
+</style>

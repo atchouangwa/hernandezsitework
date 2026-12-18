@@ -1,0 +1,61 @@
+---
+// Closing band on every page: one big line, then the three ways to reach the owner.
+import Actions from './Actions.astro';
+import { site, sms, tel } from '../data/site';
+
+interface Props {
+  title: string;
+  service?: string;
+}
+const { title, service } = Astro.props;
+---
+
+<section class="cb" data-surface="dark">
+  <div class="ground" aria-hidden="true"></div>
+  <div class="wrap cb__in">
+    <div>
+      <p class="tag">Free quote</p>
+      <h2 class="cb__title">{title}</h2>
+      <p class="lede cb__text"><slot>Send the address and get a free quote. Or call or text and talk it through.</slot></p>
+      <Actions service={service} where="closing" note={false} />
+    </div>
+    <dl class="facts cb__facts">
+      <div><dt>Call</dt><dd><a href={tel} data-cta="closing_call_line">{site.phoneDisplay}</a></dd></div>
+      <div><dt>Text</dt><dd><a href={sms} data-cta="closing_text_line">Text the address and photos</a></dd></div>
+      <div><dt>Hours</dt><dd>{site.hours}</dd></div>
+      <div><dt>Idioma</dt><dd lang="es">Se habla español</dd></div>
+    </dl>
+  </div>
+</section>
+
+<style>
+  .cb__in {
+    display: grid;
+    gap: 3rem;
+    padding-block: var(--sec);
+  }
+  .cb__title {
+    font-size: var(--t-h1);
+    margin-top: 1rem;
+    max-width: 14ch;
+  }
+  .cb__text {
+    margin-block: 1.5rem 2rem;
+    color: var(--muted);
+    max-width: 46ch;
+  }
+  .cb__facts a {
+    text-decoration: none;
+    border-bottom: 2px solid var(--accent);
+  }
+  .cb__facts a:hover {
+    color: var(--accent);
+  }
+  @media (min-width: 64rem) {
+    .cb__in {
+      grid-template-columns: 1.25fr 0.75fr;
+      align-items: end;
+      gap: clamp(3rem, 6vw, 6rem);
+    }
+  }
+</style>

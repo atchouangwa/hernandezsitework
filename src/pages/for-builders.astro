@@ -1,0 +1,217 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import FaqList from '../components/FaqList.astro';
+import JobPhoto from '../components/JobPhoto.astro';
+import PageHero from '../components/PageHero.astro';
+import { crumbNode, faqNode } from '../data/schema';
+import { site, sms, type Faq } from '../data/site';
+
+import teardown from '../assets/photos/brick-house-teardown.jpg';
+import haul from '../assets/photos/debris-haul-trailer.jpg';
+
+const title = 'Demolition & Lot Prep for Dallas Home Builders | Hernandez Site Work';
+const description =
+  'House demolition, lot clearing, grading and house pads for Dallas home builders and developers. Most demos done in about a day. Talk to the owner: (469) 862-6356.';
+
+const path = '/for-builders';
+const crumbs = [{ name: 'For Builders', href: path }];
+const origin = Astro.site!.origin;
+
+const stages = [
+  {
+    name: 'Teardown',
+    text: 'Most house demolitions come down in about a day. Two to three days at the most.',
+  },
+  {
+    name: 'Haul-off and slab',
+    text: 'All debris hauled away. Slab or pier-and-beam foundation removed.',
+  },
+  {
+    name: 'Grade and pad',
+    text: 'Light grade with the existing dirt after every demo. Call us back for full lot grading and the house pad.',
+  },
+];
+
+const faqs: Faq[] = [
+  {
+    q: 'Can I send more than one lot at a time?',
+    a: 'Yes. Text or email the addresses together and we’ll quote each one.',
+  },
+  {
+    q: 'How soon can you start?',
+    a: 'As soon as you need, or on a date you schedule.',
+  },
+  {
+    q: 'What’s left when you finish a demo?',
+    a: 'Debris hauled off, slab or pier-and-beam foundation removed, and a light grade with the existing dirt. Full lot grading and the house pad are a separate job when you’re ready.',
+  },
+  {
+    q: 'Who pulls the demolition permit?',
+    a: 'Usually the owner or builder. See our Dallas demolition permit checklist.',
+    aHtml: 'Usually the owner or builder. See our <a href="/dallas-demolition-permit-guide">Dallas demolition permit checklist</a>.',
+  },
+  {
+    q: 'Who do I talk to?',
+    a: 'The owner, directly. Se habla español.',
+    aHtml: 'The owner, directly. <span lang="es">Se habla español.</span>',
+  },
+];
+
+const graph = [crumbNode(origin, crumbs), faqNode(origin, path, faqs)];
+---
+
+<Base title={title} description={description} graph={graph}>
+  <PageHero
+    tag="For builders and developers"
+    title="Teardowns and lot prep for Dallas builders"
+    crumbs={crumbs}
+    photo={teardown}
+    photoAlt="An excavator tearing into a brick house"
+    photoCaption="Brick house coming down"
+  >
+    <p>
+      Send the address. We tear the house down, haul it off, pull the slab and grade the lot, then come back for the full grade and house pad when you’re ready. You deal with the owner the whole way.
+    </p>
+  </PageHero>
+
+  <!-- One sub: three stages in the order they happen on the lot -->
+  <section class="sec" data-surface="light" id="stages">
+    <div class="wrap seq">
+      <div>
+        <header class="sec-head">
+          <p class="tag">From teardown to house pad</p>
+          <h2>One sub for the whole lot</h2>
+        </header>
+        <ol class="seq__list" role="list">
+          {
+            stages.map((s, i) => (
+              <li data-reveal style={`--d:${i * 0.06}s`}>
+                <span class="seq__n" aria-hidden="true">0{i + 1}</span>
+                <div>
+                  <h3>{s.name}</h3>
+                  <p>{s.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+        <p class="seq__more">
+          <a class="link" href="/house-demolition-dallas">House demolition</a>
+          <a class="link" href="/lot-clearing-dallas">Lot clearing</a>
+          <a class="link" href="/lot-grading-dallas">Lot grading and house pads</a>
+        </p>
+      </div>
+      <div class="seq__photo" data-reveal>
+        <JobPhoto
+          src={haul}
+          alt="A dump trailer loaded with demolition debris leaving the lot"
+          caption="Debris hauled off"
+          note="Our own job"
+          sizes="(min-width: 64rem) 30vw, 100vw"
+          focus="50% 35%"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Working with us -->
+  <section class="sec" data-surface="dark" id="schedule">
+    <div class="wrap sch">
+      <header class="sec-head sch__head">
+        <p class="tag">Working with us</p>
+        <h2>Built around your schedule</h2>
+      </header>
+      <dl class="facts">
+        <div><dt>Start when you need</dt><dd>As soon as you want, or on a scheduled date.</dd></div>
+        <div><dt>Straight to the owner</dt><dd>The person who quotes your job is the person you call when it’s done.</dd></div>
+        <div><dt>Quotes by text</dt><dd>Text the address and a couple of photos to <a href={sms} data-cta="builders_text">{site.phoneDisplay}</a>.</dd></div>
+        <div><dt>See recent jobs</dt><dd>Photos and videos on Instagram: <a href={site.instagram} rel="noopener">{site.instagramHandle}</a>.</dd></div>
+        <div><dt>Dallas and DFW</dt><dd>Based in Dallas, taking jobs across the {site.area} area. <span lang="es">Se habla español.</span></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <FaqList title="Builder questions" faqs={faqs} />
+  <CtaBand title="Got lots coming up?">Send the addresses and get a free quote on each one.</CtaBand>
+</Base>
+
+<style>
+  /* ---------- stage sequence ---------- */
+  .seq {
+    display: grid;
+    gap: 3rem;
+  }
+  .seq__list {
+    border-top: 1px solid var(--line-strong);
+  }
+  .seq__list li {
+    display: grid;
+    grid-template-columns: 4.25rem 1fr;
+    column-gap: 1rem;
+    align-items: start;
+    padding: 1.6rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .seq__n {
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(2.75rem, 2rem + 3vw, 4.5rem);
+    line-height: 0.85;
+    letter-spacing: -0.03em;
+    color: var(--accent);
+  }
+  .seq__list p {
+    margin-top: 0.5rem;
+    color: var(--muted);
+    max-width: 46ch;
+  }
+  .seq__more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    margin-top: 1.5rem;
+  }
+  .seq__more a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+  .seq__photo {
+    max-width: 24rem;
+    padding: 7px;
+  }
+
+  /* ---------- schedule ---------- */
+  .sch {
+    display: grid;
+    gap: 1rem;
+  }
+  .sch .facts a {
+    color: var(--accent);
+    text-underline-offset: 0.2em;
+  }
+
+  @media (min-width: 64rem) {
+    .seq {
+      grid-template-columns: 1.4fr 0.6fr;
+      gap: clamp(3rem, 6vw, 6rem);
+      align-items: end;
+    }
+    .seq__list li {
+      grid-template-columns: 7rem 1fr;
+      padding: 2rem 0;
+    }
+    .seq__photo {
+      max-width: none;
+    }
+    .sch {
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: clamp(3rem, 6vw, 6rem);
+      align-items: start;
+    }
+    .sch__head {
+      margin-bottom: 0;
+    }
+  }
+</style>

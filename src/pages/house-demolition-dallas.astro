@@ -1,0 +1,347 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import CtaBand from '../components/CtaBand.astro';
+import FaqList from '../components/FaqList.astro';
+import JobVideo from '../components/JobVideo.astro';
+import LotStates from '../components/LotStates.astro';
+import PageHero from '../components/PageHero.astro';
+import { crumbNode, faqNode, serviceNode } from '../data/schema';
+import { site, tel, type Faq } from '../data/site';
+
+import teardown from '../assets/photos/brick-house-teardown.jpg';
+import pTeardown from '../assets/posters/house-teardown.webp';
+
+const path = '/house-demolition-dallas';
+const title = 'House Demolition in Dallas, TX | Hernandez Site Work';
+const description = `Residential house demolition in Dallas for builders, developers and owners. Most homes are down in about a day. Free quotes: ${site.phoneDisplay}.`;
+const crumbs = [{ name: 'House Demolition', href: path }];
+const origin = Astro.site!.origin;
+
+const ready = [
+  'A City of Dallas demolition permit, usually pulled by the owner or builder.',
+  'Utilities disconnected before demolition starts.',
+  'An asbestos survey under Texas and federal rules.',
+  'A tree survey for protected trees within 50 feet, and rodent and insect treatment 30 days before demo.',
+  'A signed hold harmless agreement and proof of a solid waste collection contract.',
+];
+
+const next = [
+  { href: '/lot-grading-dallas', name: 'Lot grading', why: 'After demolition, the lot is ready for grading or your next phase.' },
+  { href: '/lot-clearing-dallas', name: 'Lot clearing', why: 'Need brush or trees out too?' },
+  { href: '/house-demolition-cost-dallas', name: 'Cost guide', why: 'What changes the cost of a Dallas teardown.' },
+];
+
+const faqs: Faq[] = [
+  {
+    q: 'Who pulls the demolition permit?',
+    a: 'Usually the property owner or builder pulls it with the City of Dallas. If you’re not sure what the city needs, call and we’ll talk through it.',
+  },
+  {
+    q: 'How long does a house demolition take?',
+    a: 'Most houses come down in about a day. Larger or harder jobs take two to three days.',
+  },
+  {
+    q: 'How soon can you start?',
+    a: 'As soon as you need, or we can schedule a date that fits your build.',
+  },
+  {
+    q: 'Is the foundation removed?',
+    a: 'Yes. We remove the slab or pier-and-beam foundation, haul off the debris and give the lot a light grade with the existing dirt. Full lot grading and the house pad are a separate job when you’re ready.',
+  },
+  {
+    q: 'Do you work outside Dallas?',
+    a: 'Yes. We’re based in Dallas and take jobs across the Dallas–Fort Worth area, as far as Fort Worth.',
+  },
+  {
+    q: 'How much does a house demolition cost?',
+    a: 'Every house is different. Size, foundation, access and how much debris there is all change the price, so we quote the lot instead of posting a number. Here is what changes the cost of a Dallas teardown. Send the address and we’ll give you a free quote.',
+    aHtml:
+      'Every house is different. Size, foundation, access and how much debris there is all change the price, so we quote the lot instead of posting a number. Here is <a href="/house-demolition-cost-dallas">what changes the cost of a Dallas teardown</a>. Send the address and we’ll give you a free quote.',
+  },
+];
+
+const graph = [
+  crumbNode(origin, crumbs),
+  serviceNode(origin, path, 'House Demolition', description),
+  faqNode(origin, path, faqs),
+];
+---
+
+<Base title={title} description={description} graph={graph}>
+  <PageHero
+    tag="Dallas house demolition"
+    title="House Demolition in Dallas"
+    crumbs={crumbs}
+    photo={teardown}
+    photoAlt="A yellow excavator tearing into a brick house, with debris piled on the lot"
+    photoCaption="Brick house coming down"
+    photoFocus="50% 62%"
+    service="house-demolition"
+  >
+    {site.name} tears down houses in Dallas and across the {site.area} area. Most houses take about one day to bring down, and the largest jobs take two to three days. Call <a href={tel}>{site.phoneDisplay}</a> or <a href="/free-quote?service=house-demolition">send the address</a> for a free quote.
+  </PageHero>
+
+  <!-- What's included: the five states of the lot -->
+  <section class="sec" data-surface="light" id="included">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="tag">House demolition</p>
+        <h2>What’s included</h2>
+        <p>The house comes down, the debris and slab go, and the lot gets a light grade. You deal with the owner directly the whole way.</p>
+      </header>
+      <LotStates />
+    </div>
+  </section>
+
+  <!-- What to have ready: ruled checklist -->
+  <section class="sec" data-surface="dark" id="ready">
+    <div class="wrap split">
+      <header class="split__head">
+        <p class="tag">Before demo day</p>
+        <h2>What to have ready</h2>
+        <p class="muted">
+          These are usually handled by the property owner or builder before we start. They come from the City of Dallas demolition permit checklist (form 26-001, February 2026).
+        </p>
+      </header>
+      <div>
+        <ul class="chk" role="list">
+          {
+            ready.map((r, i) => (
+              <li data-reveal style={`--d:${i * 0.05}s`}>
+                <span class="chk__box" aria-hidden="true" />
+                <span>{r}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="chk__after">
+          The full list, in plain English: <a class="link" href="/dallas-demolition-permit-guide">Dallas demolition permit checklist</a>. Not sure what you need? <a class="link" href={tel}>Call</a> and we’ll talk through it.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timing: the short answer, next to a clip of the work -->
+  <section class="sec" data-surface="light" id="timing">
+    <div class="wrap time">
+      <div class="time__clip">
+        <JobVideo
+          file="house-teardown.mp4"
+          poster={pTeardown}
+          label="an excavator tearing down a house"
+          caption="House coming down"
+          ratio="540 / 806"
+        />
+      </div>
+      <div class="time__copy">
+        <p class="tag">Timing</p>
+        <h2>How long does a house demolition take?</h2>
+        <dl class="time__nums">
+          <div>
+            <dt>About a day</dt>
+            <dd>Most houses</dd>
+          </div>
+          <div>
+            <dt>Two to three days</dt>
+            <dd>Larger or harder jobs</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- What comes next on the lot -->
+  <section class="sec sec--tight" data-surface="dark" id="next">
+    <div class="wrap">
+      <p class="tag">After the teardown</p>
+      <ul class="nx" role="list">
+        {
+          next.map((n) => (
+            <li>
+              <a class="nx__row" href={n.href}>
+                <span class="nx__name">{n.name}</span>
+                <span class="nx__why">{n.why}</span>
+                <span class="nx__go" aria-hidden="true"><Arrow /></span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <FaqList title="House demolition questions" faqs={faqs} />
+  <CtaBand title="Get a free demolition quote" service="house-demolition">
+    Send the address and a few details about the house. Or call or text.
+  </CtaBand>
+</Base>
+
+<style>
+  /* ---------- split: heading left, content right (same columns as the questions block) ---------- */
+  .split {
+    display: grid;
+    gap: 2.5rem;
+  }
+  .split__head {
+    display: grid;
+    gap: 1.1rem;
+    align-content: start;
+  }
+  .split__head .muted {
+    max-width: 46ch;
+  }
+  @media (min-width: 64rem) {
+    .split {
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: clamp(3rem, 6vw, 6rem);
+    }
+    .split__head {
+      position: sticky;
+      top: calc(var(--head-h) + 2rem);
+      align-self: start;
+    }
+  }
+
+  /* ---------- checklist ---------- */
+  .chk {
+    border-top: 1px solid var(--line-strong);
+  }
+  .chk li {
+    display: grid;
+    grid-template-columns: 1.5rem 1fr;
+    gap: 1.1rem;
+    align-items: start;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--line);
+    font-size: var(--t-lg);
+    line-height: 1.4;
+    font-weight: 600;
+  }
+  .chk__box {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.2em;
+    border: 2px solid var(--accent);
+  }
+  .chk__after {
+    margin-top: 1.5rem;
+    color: var(--muted);
+    max-width: var(--measure);
+  }
+
+  /* ---------- timing ---------- */
+  .time {
+    display: grid;
+    gap: 2.5rem;
+  }
+  .time__clip {
+    max-width: 17rem;
+    padding: 0.5rem 0 0 0.5rem;
+  }
+  .time__copy h2 {
+    margin-top: 1rem;
+    max-width: 14ch;
+  }
+  .time__nums {
+    margin-top: clamp(1.75rem, 1.2rem + 2vw, 3rem);
+    border-top: 1px solid var(--line-strong);
+  }
+  .time__nums > div {
+    display: grid;
+    gap: 0.5rem;
+    padding: 1.4rem 0 1.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .time__nums dt {
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(2.25rem, 1.4rem + 4.4vw, 4.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+  }
+  .time__nums > div:first-child dt {
+    color: var(--accent);
+  }
+  .time__nums dd {
+    font-family: var(--f-mono);
+    font-size: var(--t-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  @media (min-width: 48rem) {
+    .time {
+      grid-template-columns: minmax(13rem, 0.5fr) 1.5fr;
+      gap: clamp(2.5rem, 6vw, 6rem);
+      align-items: center;
+    }
+    .time__clip {
+      max-width: 20rem;
+    }
+  }
+
+  /* ---------- next links ---------- */
+  .nx {
+    margin-top: 1.5rem;
+    border-top: 1px solid var(--line-strong);
+  }
+  .nx__row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      'name go'
+      'why go';
+    gap: 0.35rem 1rem;
+    align-items: center;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    transition: padding 0.25s var(--ease), background-color 0.25s var(--ease);
+  }
+  .nx__name {
+    grid-area: name;
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(1.5rem, 1.2rem + 1.6vw, 2.5rem);
+    line-height: 1;
+    letter-spacing: -0.025em;
+  }
+  .nx__why {
+    grid-area: why;
+    color: var(--muted);
+    max-width: 48ch;
+  }
+  .nx__go {
+    grid-area: go;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1.5px solid var(--line-strong);
+    transition: background-color 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease);
+  }
+  .nx__go :global(.arr) {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+  @media (hover: hover) {
+    .nx__row:hover {
+      padding-left: 1rem;
+      background: var(--bg-2);
+    }
+    .nx__row:hover .nx__go {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-fg);
+    }
+  }
+  @media (min-width: 56rem) {
+    .nx__row {
+      grid-template-columns: 0.8fr 1.2fr auto;
+      grid-template-areas: 'name why go';
+      gap: 2rem;
+      padding: 1.5rem 0;
+    }
+  }
+</style>

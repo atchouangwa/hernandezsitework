@@ -1,0 +1,45 @@
+---
+// Fixed action bar on phones: the three ways to reach the owner.
+import { sms, tel } from '../data/site';
+---
+
+<nav class="pb" aria-label="Contact" data-surface="dark">
+  <a href={tel} data-cta="bar_call">Call</a>
+  <a href={sms} data-cta="bar_text">Text</a>
+  <a class="pb__q" href="/free-quote" data-cta="bar_quote">Free Quote</a>
+</nav>
+
+<style>
+  .pb {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.5fr;
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--asphalt);
+    border-top: 1px solid var(--line-strong);
+  }
+  .pb a {
+    display: grid;
+    place-items: center;
+    min-height: 3.5rem;
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    border-right: 1px solid var(--line);
+  }
+  .pb__q {
+    background: var(--blue);
+    color: #06101c;
+    border-right: 0 !important;
+  }
+  :global(html.menu-open) .pb {
+    display: none;
+  }
+  @media (min-width: 48rem) {
+    .pb {
+      display: none;
+    }
+  }
+</style>

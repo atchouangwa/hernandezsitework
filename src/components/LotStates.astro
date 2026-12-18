@@ -1,0 +1,223 @@
+---
+// The site's signature: one lot, drawn five times, the way it changes on demo day.
+// Plat-style line drawings, not icons. Copy comes from data/site.ts.
+import { lotStates } from '../data/site';
+
+interface Props {
+  /** Heading level for the state names. */
+  level?: 'h3' | 'h4';
+}
+const { level: H = 'h3' } = Astro.props;
+
+// House footprint used by states 1 to 4 (an L-shaped plan on the lot).
+const plan = 'M62 44h58v20h22v38H62z';
+---
+
+<ol class="ls" role="list">
+  {
+    lotStates.map((s, i) => (
+      <li class="ls__item" data-reveal style={`--d:${i * 0.07}s`}>
+        <div class="ls__draw">
+          <svg viewBox="0 0 200 150" role="img" aria-label={`Lot drawing: ${s.name}`}>
+            {/* lot line, setback, street */}
+            <rect class="lot" x="18" y="14" width="164" height="112" />
+            <rect class="setback" x="30" y="26" width="140" height="88" />
+            <path class="street" d="M8 140h184" />
+            <path class="ticks" d="M18 136v8M59 138v4M100 136v8M141 138v4M182 136v8" />
+
+            {i === 0 && (
+              <g>
+                <path class="solid" d={plan} />
+                <path class="thin" d="M62 64h58M120 64v38M91 44v20" />
+                <path class="thin" d="M142 84h28" />
+              </g>
+            )}
+            {i === 1 && (
+              <g>
+                <path class="ghost" d={plan} />
+                <path class="solid" d="M64 50l24-4 6 16-22 8z" />
+                <path class="solid" d="M98 46l20 2-4 18-18-2z" />
+                <path class="solid" d="M70 76l26-2 4 20-28 4z" />
+                <path class="solid" d="M106 72l32-4 2 26-30 6z" />
+                <path class="thin" d="M92 66l8 8M120 68l-6 6M100 96l6-6" />
+              </g>
+            )}
+            {i === 2 && (
+              <g>
+                <path class="hatch" d={plan} />
+                <path class="ghost" d={plan} />
+                <path class="arrow" d="M150 96v34M144 124l6 8 6-8" />
+              </g>
+            )}
+            {i === 3 && (
+              <g>
+                <path class="ghost ghost--faint" d={plan} />
+                <path class="thin" d="M58 40l8 8M66 40l-8 8M138 98l8 8M146 98l-8 8M58 98l8 8M66 98l-8 8M116 40l8 8M124 40l-8 8" />
+              </g>
+            )}
+            {i === 4 && (
+              <g>
+                <path class="grade" d="M30 40h140M30 54h140M30 68h140M30 82h140M30 96h140" />
+                <path class="arrow" d="M150 34v66M144 94l6 8 6-8" />
+              </g>
+            )}
+          </svg>
+        </div>
+        <p class="ls__n">{s.n}</p>
+        <H class="ls__name">{s.name}</H>
+        <p class="ls__text">{s.text}</p>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .ls {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    counter-reset: none;
+  }
+  .ls__item {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    grid-template-areas:
+      'draw n'
+      'draw name'
+      'draw text';
+    column-gap: 1.25rem;
+    align-content: start;
+    padding: 1.25rem 0;
+    border-top: 1px solid var(--line);
+  }
+  .ls__item:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  .ls__draw {
+    grid-area: draw;
+    align-self: start;
+  }
+  .ls svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .ls__n {
+    grid-area: n;
+    font-family: var(--f-mono);
+    font-size: var(--t-xs);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+  }
+  .ls__name {
+    grid-area: name;
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(1.5rem, 1.3rem + 1vw, 1.875rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-top: 0.2rem;
+  }
+  .ls__text {
+    grid-area: text;
+    color: var(--muted);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    margin-top: 0.4rem;
+  }
+
+  /* drawing strokes */
+  .ls svg * {
+    fill: none;
+    stroke: var(--fg);
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
+  }
+  .ls .lot {
+    stroke-width: 2;
+  }
+  .ls .setback {
+    stroke: var(--line-strong);
+    stroke-dasharray: 4 4;
+    stroke-width: 1;
+  }
+  .ls .street {
+    stroke: var(--line-strong);
+  }
+  .ls .ticks {
+    stroke: var(--line-strong);
+    stroke-width: 1;
+  }
+  .ls .solid {
+    fill: color-mix(in srgb, var(--accent) 22%, transparent);
+    stroke: var(--accent);
+    stroke-width: 2;
+  }
+  .ls .thin {
+    stroke-width: 1;
+    stroke: var(--accent);
+  }
+  .ls .ghost {
+    stroke: var(--line-strong);
+    stroke-dasharray: 3 4;
+    stroke-width: 1.25;
+  }
+  .ls .ghost--faint {
+    stroke-dasharray: 1 5;
+  }
+  .ls .hatch {
+    stroke: none;
+    fill: color-mix(in srgb, var(--fg) 12%, transparent);
+  }
+  .ls .arrow {
+    stroke: var(--accent);
+    stroke-width: 2;
+  }
+  .ls .grade {
+    stroke: var(--accent);
+    stroke-dasharray: 10 5;
+    stroke-width: 1.5;
+  }
+
+  @media (min-width: 40rem) {
+    .ls__item {
+      grid-template-columns: 9rem 1fr;
+      column-gap: 2rem;
+    }
+  }
+  /* Wide: one row, joined by the lot line. */
+  @media (min-width: 64rem) {
+    .ls {
+      grid-template-columns: repeat(5, 1fr);
+      border-top: 1px solid var(--line-strong);
+    }
+    .ls__item {
+      display: block;
+      padding: 1.75rem 1.5rem 0.5rem 0;
+      border-top: 0;
+      border-bottom: 0 !important;
+      position: relative;
+    }
+    .ls__item + .ls__item {
+      padding-left: 1.5rem;
+      border-left: 1px solid var(--line);
+    }
+    .ls__item::before {
+      content: '';
+      position: absolute;
+      top: -5px;
+      left: 0;
+      width: 9px;
+      height: 9px;
+      background: var(--accent);
+    }
+    .ls__item + .ls__item::before {
+      left: -5px;
+    }
+    .ls__draw {
+      margin-bottom: 1.4rem;
+      width: min(100%, 11.5rem);
+    }
+  }
+</style>

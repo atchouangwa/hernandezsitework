@@ -1,0 +1,37 @@
+---
+// The contact row used across the site: quote form first, then call. Text is offered in the note.
+import Arrow from './Arrow.astro';
+import { site, sms, tel } from '../data/site';
+
+interface Props {
+  /** Preselects the service on the quote form: house-demolition | lot-clearing | lot-grading | concrete-removal | pool-removal | other */
+  service?: string;
+  /** Where the buttons sit, for click tracking. */
+  where?: string;
+  note?: boolean;
+}
+const { service, where = 'page', note = true } = Astro.props;
+const quote = service ? `/free-quote?service=${service}` : '/free-quote';
+---
+
+<div class="act">
+  <div class="btn-row">
+    <a class="btn btn--primary" href={quote} data-cta={`${where}_quote`}>Get a Free Quote <Arrow /></a>
+    <a class="btn" href={tel} data-cta={`${where}_call`}>Call {site.phoneDisplay}</a>
+  </div>
+  {
+    note && (
+      <p class="act__note">
+        Or <a class="link" href={sms} data-cta={`${where}_text`}>text the address</a>. <span lang="es">Se habla español.</span>
+      </p>
+    )
+  }
+</div>
+
+<style>
+  .act__note {
+    margin-top: 0.9rem;
+    font-size: var(--t-sm);
+    color: var(--muted);
+  }
+</style>

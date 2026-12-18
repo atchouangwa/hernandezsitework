@@ -1,0 +1,587 @@
+---
+import { getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Actions from '../components/Actions.astro';
+import Arrow from '../components/Arrow.astro';
+import CtaBand from '../components/CtaBand.astro';
+import FaqList from '../components/FaqList.astro';
+import JobPhoto from '../components/JobPhoto.astro';
+import JobVideo from '../components/JobVideo.astro';
+import LotStates from '../components/LotStates.astro';
+import { faqNode, videoNode } from '../data/schema';
+import { services, site, sms, type Faq } from '../data/site';
+
+import posterWide from '../assets/posters/hero-poster-wide.jpg';
+import posterTall from '../assets/posters/hero-poster-tall.webp';
+import roof from '../assets/photos/roof-coming-down.jpg';
+import slab from '../assets/photos/broken-slab-pile.jpg';
+import haul from '../assets/photos/debris-haul-trailer.jpg';
+import graded from '../assets/photos/graded-lot.jpg';
+import pWalls from '../assets/posters/walls-coming-down.webp';
+import pDebris from '../assets/posters/debris-pile.webp';
+import pGraded from '../assets/posters/graded-lot-pan.webp';
+
+const title = 'House Demolition & Lot Clearing in Dallas | Hernandez Site Work';
+const description =
+  'Dallas house demolition, lot clearing, grading and concrete removal for builders and developers. Most houses come down in about a day. Call (469) 862-6356 for a free quote.';
+
+const wide = await getImage({ src: posterWide, width: 1080, format: 'webp' });
+const tall = await getImage({ src: posterTall, width: 820, format: 'webp' });
+const origin = Astro.site!.origin;
+
+const faqs: Faq[] = [
+  {
+    q: 'How long does a house demolition take?',
+    a: 'Most houses come down in about a day. Larger or harder jobs take two to three days.',
+  },
+  {
+    q: 'What’s left when you’re done?',
+    a: 'Debris hauled away, the slab or pier-and-beam foundation removed, and a light grade with the existing dirt. Full lot grading and the house pad are available when you’re ready.',
+  },
+  {
+    q: 'How soon can you start?',
+    a: 'As soon as you need, or we can schedule a date that fits your build.',
+  },
+  {
+    q: 'Who pulls the demolition permit?',
+    a: 'Usually the property owner or builder pulls it with the City of Dallas. See the Dallas demolition permit checklist.',
+    aHtml:
+      'Usually the property owner or builder pulls it with the City of Dallas. See the <a href="/dallas-demolition-permit-guide">Dallas demolition permit checklist</a>.',
+  },
+  {
+    q: 'How much does it cost?',
+    a: 'Every job is different. House size, foundation, access and debris all change the price. Here is what changes the cost of a teardown. Send the address and we’ll give you a free quote.',
+    aHtml:
+      'Every job is different. House size, foundation, access and debris all change the price. Here is <a href="/house-demolition-cost-dallas">what changes the cost of a teardown</a>. Send the address and we’ll give you a free quote.',
+  },
+  {
+    q: 'Do you work outside Dallas?',
+    a: 'Yes. We’re based in Dallas and take jobs across the Dallas–Fort Worth area.',
+  },
+];
+
+const steps = [
+  { name: 'Send the address', html: `Call, <a href="${sms}">text</a> or use the <a href="/free-quote">quote form</a>. Tell us what’s on the lot.` },
+  { name: 'Get your quote', html: 'Free, based on your actual job.' },
+  { name: 'Pick the date', html: 'We can start as soon as you need, or schedule a date. Have your permit and utility disconnects lined up.' },
+  { name: 'Demo day', html: 'The house comes down, debris is hauled away, the slab comes out and the lot gets a light grade.' },
+];
+
+const graph = [
+  faqNode(origin, '/', faqs),
+  videoNode(origin, { name: 'A large machine tearing down a house on a Dallas-area lot', file: 'hero-teardown-wide.mp4', poster: wide.src, uploadDate: '2026-06-29' }),
+];
+---
+
+<Base title={title} description={description} graph={graph}>
+  <link slot="head" rel="preload" as="image" href={tall.src} media="(max-width: 899px)" fetchpriority="high" />
+  <link slot="head" rel="preload" as="image" href={wide.src} media="(min-width: 900px)" fetchpriority="high" />
+
+  <!-- 1. Hero: the job itself, full screen -->
+  <section class="hero" data-surface="dark">
+    <div class="hero__media" aria-hidden="true">
+      <picture>
+        <source media="(min-width: 900px)" srcset={wide.src} />
+        <img src={tall.src} alt="" width="820" height="1139" fetchpriority="high" decoding="async" />
+      </picture>
+      <video class="hero__video" data-wide="/video/hero-teardown-wide.mp4" data-tall="/video/hero-teardown-tall.mp4" muted loop playsinline preload="none"></video>
+    </div>
+    <div class="wrap hero__in">
+      <p class="tag">Dallas · DFW</p>
+      <h1>House Demolition and Site Work in Dallas</h1>
+      <p class="lede hero__lede">
+        {site.name} tears down houses, clears and grades lots, and removes concrete for builders, developers and owners across Dallas–Fort Worth. Most houses come down in about a day. The debris is hauled off, the slab comes out and the lot gets a light grade.
+      </p>
+      <Actions where="hero" />
+    </div>
+    <button class="hero__pause" type="button" aria-pressed="false" hidden>
+      <span class="sr-only">Pause background video</span>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path class="pa" d="M6 4h3v12H6zM11 4h3v12h-3z"></path><path class="pl" d="M6 4l10 6-10 6z"></path></svg>
+    </button>
+  </section>
+
+  <!-- 2. Four facts, on the lot line -->
+  <section class="strip" data-surface="dark" aria-label="At a glance">
+    <div class="ground" aria-hidden="true"></div>
+    <dl class="wrap strip__in">
+      <div><dt>About 1 day</dt><dd>for most house demos</dd></div>
+      <div><dt>Hauled off</dt><dd>debris and slab removed</dd></div>
+      <div><dt>Owner direct</dt><dd>start now or schedule</dd></div>
+      <div><dt lang="es">Se habla español</dt><dd>Dallas &amp; DFW</dd></div>
+    </dl>
+  </section>
+
+  <!-- 3. What a demolition includes: the five states of a lot -->
+  <section class="sec" data-surface="light" id="included">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="tag">House demolition</p>
+        <h2>What demo day includes</h2>
+        <p>Every house demolition covers the whole job, from knocking it down to a light grade with the existing dirt.</p>
+      </header>
+      <LotStates />
+      <p class="after">
+        Full lot grading and the house pad are a separate job when you’re ready.
+        <a class="link" href="/house-demolition-dallas">House demolition details</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- 4. Services -->
+  <section class="sec" data-surface="dark" id="services">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="tag">Services</p>
+        <h2>From standing house to buildable lot</h2>
+      </header>
+      <ul class="svc" role="list">
+        {
+          services.map((s, i) => (
+            <li data-reveal style={`--d:${i * 0.05}s`}>
+              <a class="svc__row" href={s.href}>
+                <span class="svc__n">0{i + 1}</span>
+                <h3 class="svc__name">{s.name}</h3>
+                <p class="svc__line">{s.line}</p>
+                <span class="svc__go"><span class="sr-only">{s.name} details</span><Arrow /></span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="after muted">
+        Also: general site work and pool removal. <a class="link" href="/free-quote?service=other">Ask when you request a quote</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- 5. Proof: the client's own photos and clips -->
+  <section class="sec work" data-surface="dark" id="work">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="tag">Recent work</p>
+        <h2>Real jobs, real lots</h2>
+        <p>Photos and short clips from our own jobs in the Dallas area. More on Instagram: <a class="link" href={site.instagram} rel="noopener">{site.instagramHandle}</a>.</p>
+      </header>
+      <div class="work__photos">
+        <div class="work__a" data-reveal><JobPhoto src={roof} alt="An excavator bucket pulling down the roof of a wood-frame house" caption="Roof coming down" note="01" ratio="1 / 1" sizes="(min-width: 64rem) 45vw, 100vw" widths={[400, 700, 1080]} /></div>
+        <div class="work__b" data-reveal><JobPhoto src={slab} alt="Broken slabs of concrete piled beside a yellow excavator on a house lot" caption="Slab broken out" note="02" sizes="(min-width: 64rem) 24vw, 50vw" widths={[300, 500, 800]} /></div>
+        <div class="work__c" data-reveal><JobPhoto src={haul} alt="A dump trailer loaded with demolition debris leaving the lot" caption="Debris hauled off" note="03" sizes="(min-width: 64rem) 24vw, 50vw" widths={[300, 500, 800]} focus="50% 35%" /></div>
+        <div class="work__d" data-reveal><JobPhoto src={graded} alt="A cleared residential lot graded smooth after the house was removed" caption="Lot graded after demolition" note="04" ratio="16 / 10" sizes="(min-width: 64rem) 45vw, 100vw" focus="50% 75%" /></div>
+      </div>
+      <h3 class="work__sub">Watch the work</h3>
+      <div class="work__clips">
+        <JobVideo file="walls-coming-down.mp4" poster={pWalls} label="house walls being pushed down" caption="Walls coming down" />
+        <JobVideo file="debris-pile.mp4" poster={pDebris} label="a large machine working through a pile of house debris" caption="Working the debris pile" />
+        <JobVideo file="graded-lot-pan.mp4" poster={pGraded} label="walking across a graded lot after demolition" caption="The lot after grading" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Builders -->
+  <section class="sec" data-surface="light" id="builders">
+    <div class="wrap bld">
+      <header class="sec-head bld__head">
+        <p class="tag">For builders and developers</p>
+        <h2>Built around your build schedule</h2>
+        <p><a class="btn" href="/for-builders">How we work with builders <Arrow /></a></p>
+      </header>
+      <dl class="facts">
+        <div><dt>Fast teardowns</dt><dd>Most houses take about a day. Two to three days at the most.</dd></div>
+        <div><dt>Lot left ready</dt><dd>Debris hauled off, slab out, light grade. Call us back for full grading and the house pad.</dd></div>
+        <div><dt>Straight to the owner</dt><dd>You deal with the owner directly. We can start as soon as you need, or schedule a date.</dd></div>
+        <div><dt>Dallas based</dt><dd>Close by for Dallas lots, and we take jobs across DFW. <span lang="es">Se habla español.</span></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 7. How it works -->
+  <section class="sec" data-surface="dark" id="how">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="tag">How it works</p>
+        <h2>Four steps to a cleared lot</h2>
+      </header>
+      <ol class="how" role="list">
+        {
+          steps.map((s, i) => (
+            <li data-reveal style={`--d:${i * 0.06}s`}>
+              <span class="how__n" aria-hidden="true">{i + 1}</span>
+              <h3>{s.name}</h3>
+              <p set:html={s.html} />
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <FaqList title="Questions" faqs={faqs} />
+  <CtaBand title="Have a lot to clear in Dallas?" />
+</Base>
+
+<script>
+  // Hero video: pick the cut for this screen, start after the page has loaded, and allow pausing.
+  const v = document.querySelector<HTMLVideoElement>('.hero__video');
+  const b = document.querySelector<HTMLButtonElement>('.hero__pause');
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const saver = (navigator as any).connection?.saveData === true;
+  if (v && b && !calm && !saver) {
+    const start = () => {
+      v.src = window.matchMedia('(min-width: 900px)').matches ? v.dataset.wide! : v.dataset.tall!;
+      v.addEventListener('playing', () => { v.classList.add('on'); b.hidden = false; }, { once: true });
+      v.play().catch(() => {});
+    };
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start, { once: true });
+    const sr = b.querySelector('.sr-only')!;
+    b.addEventListener('click', () => {
+      const paused = !v.paused;
+      paused ? v.pause() : v.play().catch(() => {});
+      b.setAttribute('aria-pressed', String(paused));
+      sr.textContent = paused ? 'Play background video' : 'Pause background video';
+    });
+  }
+</script>
+
+<style>
+  /* ---------- hero ---------- */
+  .hero {
+    position: relative;
+    display: grid;
+    align-items: end;
+    min-height: calc(100svh - var(--head-h) - 4rem);
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .hero__media {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+  .hero__media img,
+  .hero__media picture,
+  .hero__video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .hero__video {
+    opacity: 0;
+    transition: opacity 0.6s var(--ease);
+  }
+  .hero__video:global(.on) {
+    opacity: 1;
+  }
+  /* Darken toward the copy so white type always clears 4.5:1 over the footage. */
+  .hero__media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to top, rgba(11, 12, 14, 0.96) 0%, rgba(11, 12, 14, 0.82) 38%, rgba(11, 12, 14, 0.35) 72%, rgba(11, 12, 14, 0.25) 100%),
+      linear-gradient(to right, rgba(11, 12, 14, 0.55), transparent 70%);
+  }
+  .hero__in {
+    padding-block: clamp(7rem, 22vh, 14rem) clamp(2rem, 1.5rem + 3vw, 4rem);
+  }
+  .hero h1 {
+    font-size: var(--t-mega);
+    line-height: 0.9;
+    letter-spacing: -0.035em;
+    margin-top: 1.1rem;
+    max-width: 11.5ch;
+  }
+  .hero__lede {
+    margin-block: 1.5rem 2rem;
+    max-width: 54ch;
+  }
+  .hero__pause {
+    position: absolute;
+    right: var(--gut);
+    top: 1rem;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--line-strong);
+    background: rgba(11, 12, 14, 0.6);
+    color: #fff;
+    cursor: pointer;
+  }
+  .hero__pause[hidden] {
+    display: none;
+  }
+  .hero__pause svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    fill: currentColor;
+  }
+  .hero__pause .pl,
+  .hero__pause[aria-pressed='true'] .pa {
+    display: none;
+  }
+  .hero__pause[aria-pressed='true'] .pl {
+    display: block;
+  }
+  @media (min-width: 48rem) {
+    .hero {
+      min-height: calc(100svh - var(--head-h));
+    }
+  }
+
+  /* ---------- fact strip ---------- */
+  .strip__in {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-block: 0;
+  }
+  .strip__in > div {
+    padding: 1.4rem 1rem 1.5rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .strip__in > div:nth-child(even) {
+    padding-left: 1rem;
+    border-left: 1px solid var(--line);
+  }
+  .strip dt {
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(1.375rem, 1.1rem + 1.4vw, 2rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .strip dd {
+    margin-top: 0.45rem;
+    font-family: var(--f-mono);
+    font-size: var(--t-xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  @media (min-width: 56rem) {
+    .strip__in {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .strip__in > div {
+      padding: 1.75rem 1.5rem 1.9rem 0;
+      border-bottom: 0;
+    }
+    .strip__in > div + div {
+      padding-left: 1.5rem;
+      border-left: 1px solid var(--line);
+    }
+  }
+
+  .after {
+    margin-top: clamp(1.75rem, 1.2rem + 2vw, 3rem);
+    max-width: var(--measure);
+  }
+
+  /* ---------- services ledger ---------- */
+  .svc {
+    border-top: 1px solid var(--line-strong);
+  }
+  .svc__row {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+      'n name go'
+      '. line line';
+    gap: 0.5rem 1rem;
+    align-items: baseline;
+    padding: 1.6rem 0;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    transition: padding 0.25s var(--ease), background-color 0.25s var(--ease);
+  }
+  .svc__n {
+    grid-area: n;
+    font-family: var(--f-mono);
+    font-size: var(--t-xs);
+    letter-spacing: 0.1em;
+    color: var(--accent);
+  }
+  .svc__name {
+    grid-area: name;
+    font-size: clamp(2rem, 1.2rem + 4.4vw, 4.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+  }
+  .svc__line {
+    grid-area: line;
+    color: var(--muted);
+    max-width: 46ch;
+  }
+  .svc__go {
+    grid-area: go;
+    align-self: center;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1.5px solid var(--line-strong);
+    transition: background-color 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease);
+  }
+  .svc__go :global(.arr) {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+  @media (hover: hover) {
+    .svc__row:hover {
+      padding-left: 1rem;
+      background: var(--bg-2);
+    }
+    .svc__row:hover .svc__go {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-fg);
+    }
+  }
+  @media (min-width: 56rem) {
+    .svc__row {
+      grid-template-columns: 3rem 1.1fr 1fr auto;
+      grid-template-areas: 'n name line go';
+      gap: 2rem;
+      align-items: center;
+      padding: 2rem 0;
+    }
+  }
+
+  /* ---------- work ---------- */
+  .work {
+    background: var(--bg-2);
+  }
+  .work__photos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      'a a'
+      'b c'
+      'd d';
+    gap: 2rem 1.25rem;
+  }
+  .work__a { grid-area: a; }
+  .work__b { grid-area: b; }
+  .work__c { grid-area: c; }
+  .work__d { grid-area: d; }
+  .work__sub {
+    margin-block: clamp(3rem, 2rem + 4vw, 5rem) 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line-strong);
+  }
+  .work__clips {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(68vw, 17rem);
+    gap: 1.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 0.6rem var(--gut) 1rem;
+    margin-inline: calc(var(--gut) * -1);
+    scrollbar-width: thin;
+  }
+  .work__clips > :global(*) {
+    scroll-snap-align: start;
+  }
+  @media (min-width: 64rem) {
+    .work__photos {
+      grid-template-columns: 1.9fr 1fr 1fr;
+      grid-template-areas:
+        'a b c'
+        'a d d';
+      gap: 2.5rem 2rem;
+      align-items: stretch;
+    }
+    .work__a :global(.jp) {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .work__a :global(.jp__frame) {
+      flex: 1;
+      aspect-ratio: auto !important;
+      min-height: 0;
+    }
+    .work__clips {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(3, 1fr);
+      grid-auto-columns: auto;
+      overflow: visible;
+      gap: 2rem;
+      max-width: 60rem;
+      padding: 0.6rem 0 0;
+      margin-inline: 0;
+    }
+  }
+
+  /* ---------- builders ---------- */
+  .bld {
+    display: grid;
+    gap: 1rem;
+  }
+  .bld__head {
+    margin-bottom: 1rem;
+  }
+  .bld__head .btn {
+    margin-top: 0.5rem;
+    font-size: 1rem;
+  }
+  @media (min-width: 64rem) {
+    .bld {
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(3rem, 6vw, 6rem);
+      align-items: start;
+    }
+  }
+
+  /* ---------- how ---------- */
+  .how {
+    display: grid;
+    gap: 0;
+    border-top: 1px solid var(--line-strong);
+  }
+  .how li {
+    display: grid;
+    grid-template-columns: 3.5rem 1fr;
+    column-gap: 1rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .how__n {
+    grid-row: span 2;
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: 3.25rem;
+    line-height: 0.85;
+    color: var(--accent);
+  }
+  .how p {
+    margin-top: 0.4rem;
+    color: var(--muted);
+  }
+  .how :global(a) {
+    color: var(--accent);
+    text-underline-offset: 0.2em;
+  }
+  @media (min-width: 64rem) {
+    .how {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .how li {
+      display: block;
+      padding: 1.75rem 1.5rem 0 0;
+      border-bottom: 0;
+    }
+    .how li + li {
+      padding-left: 1.5rem;
+      border-left: 1px solid var(--line);
+    }
+    .how__n {
+      display: block;
+      font-size: 5rem;
+      margin-bottom: 1.5rem;
+    }
+  }
+</style>

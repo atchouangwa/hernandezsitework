@@ -1,0 +1,203 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import CtaBand from '../components/CtaBand.astro';
+import PageHero from '../components/PageHero.astro';
+import { crumbNode } from '../data/schema';
+import { services, site } from '../data/site';
+
+import roof from '../assets/photos/roof-coming-down.jpg';
+
+const title = 'About Hernandez Site Work | Dallas Demolition & Site Work';
+const description =
+  'Hernandez Site Work is a Dallas-based site work company: house demolition, lot clearing, lot grading and concrete removal for builders and developers across DFW.';
+
+const path = '/about';
+const crumbs = [{ name: 'About', href: path }];
+const origin = Astro.site!.origin;
+
+const graph = [crumbNode(origin, crumbs)];
+---
+
+<Base title={title} description={description} graph={graph} pageType="AboutPage">
+  <PageHero
+    tag="About"
+    title="About Hernandez Site Work"
+    crumbs={crumbs}
+    photo={roof}
+    photoAlt="An excavator bucket pulling down the roof of a wood-frame house"
+    photoCaption="Roof coming down"
+  >
+    <p>
+      A Dallas-based site work company. We tear down houses, clear and grade lots, and remove concrete for builders and developers getting ready to build.
+    </p>
+  </PageHero>
+
+  <!-- How we work -->
+  <section class="sec" data-surface="light" id="how-we-work">
+    <div class="wrap how">
+      <header class="sec-head how__head">
+        <p class="tag">Working with us</p>
+        <h2>How we work</h2>
+      </header>
+      <dl class="facts">
+        <div><dt>You deal with the owner</dt><dd>You work with the owner directly, from the quote to the last load.</dd></div>
+        <div><dt>Start when you need</dt><dd>As soon as you want, or on a scheduled date.</dd></div>
+        <div><dt>Quick quotes</dt><dd>Call, text or send the address and get a free quote based on your actual job.</dd></div>
+        <div><dt>Fast jobs</dt><dd>Most house demolitions take about a day, two to three at the most.</dd></div>
+        <div><dt>Lots cleaned up</dt><dd>Debris hauled off, slab out and a light grade with the existing dirt. Full lot grading and house pads when you’re ready.</dd></div>
+        <div><dt lang="es">Se habla español</dt><dd>Talk to us in English or Spanish.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- Where we work, what we do -->
+  <section class="sec" data-surface="dark" id="where-we-work">
+    <div class="wrap ww">
+      <div class="ww__where">
+        <p class="tag">Service area</p>
+        <h2>Where we work</h2>
+        <p class="lede">
+          We’re based in Dallas, and most of our jobs are in Dallas. We also take jobs across the {site.area} area, as far as Fort Worth.
+        </p>
+      </div>
+      <div class="ww__what">
+        <p class="tag">Services</p>
+        <h2>What we do</h2>
+        <ul class="ww__list" role="list">
+          {
+            services.map((s) => (
+              <li>
+                <a href={s.href}>
+                  <span>{s.name}</span>
+                  <Arrow />
+                </a>
+              </li>
+            ))
+          }
+          <li class="ww__other">
+            <span>Pool removal and general site work</span>
+            <a class="link" href="/free-quote?service=other">Ask when you request a quote</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Instagram -->
+  <section class="sec sec--tight" data-surface="light" id="more-work">
+    <div class="wrap ig">
+      <div>
+        <p class="tag">Recent jobs</p>
+        <h2>See more of our work</h2>
+      </div>
+      <p class="lede">
+        Follow job photos and videos on Instagram: <a class="link" href={site.instagram} rel="noopener">{site.instagramHandle}</a>.
+      </p>
+    </div>
+  </section>
+
+  <CtaBand title="Have a lot to clear in Dallas?" />
+</Base>
+
+<style>
+  /* ---------- how we work ---------- */
+  .how {
+    display: grid;
+    gap: 1rem;
+  }
+
+  /* ---------- where / what ---------- */
+  .ww {
+    display: grid;
+    gap: clamp(3rem, 2rem + 4vw, 5rem);
+  }
+  .ww h2 {
+    margin-top: 1rem;
+  }
+  .ww__where .lede {
+    margin-top: 1.5rem;
+    color: var(--muted);
+    max-width: 44ch;
+  }
+  .ww__list {
+    margin-top: 1.75rem;
+    border-top: 1px solid var(--line-strong);
+  }
+  .ww__list li {
+    border-bottom: 1px solid var(--line);
+  }
+  .ww__list li > a:not(.link) {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    min-height: 2.75rem;
+    padding: 1.1rem 0;
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-size: var(--t-h3);
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    text-decoration: none;
+    transition: padding 0.25s var(--ease), color 0.2s var(--ease);
+  }
+  .ww__list :global(.arr) {
+    flex: none;
+    width: 1.15rem;
+    height: 1.15rem;
+    color: var(--accent);
+  }
+  @media (hover: hover) {
+    .ww__list li > a:not(.link):hover {
+      padding-left: 0.75rem;
+      color: var(--accent);
+    }
+  }
+  .ww__other {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.25rem 1.5rem;
+    padding: 0.6rem 0;
+    color: var(--muted);
+  }
+  .ww__other .link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  /* ---------- instagram ---------- */
+  .ig {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .ig h2 {
+    margin-top: 1rem;
+  }
+
+  @media (min-width: 64rem) {
+    .how {
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: clamp(3rem, 6vw, 6rem);
+      align-items: start;
+    }
+    .how__head {
+      margin-bottom: 0;
+      position: sticky;
+      top: calc(var(--head-h) + 2rem);
+    }
+    .ww {
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(3rem, 6vw, 6rem);
+      align-items: start;
+    }
+    .ig {
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: clamp(3rem, 6vw, 6rem);
+      align-items: end;
+    }
+  }
+</style>
